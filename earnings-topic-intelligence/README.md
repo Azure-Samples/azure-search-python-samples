@@ -1,0 +1,120 @@
+---
+page_type: sample
+languages:
+  - python
+name: "Earnings intelligence with topic graphs in Azure AI Search"
+description: |
+  Build a topic graph over Microsoft earnings-call transcripts, navigate it with graph queries, and use topic graph sampling to broaden vector search and knowledge base answers in Azure AI Search.
+products:
+  - azure
+  - azure-cognitive-search
+urlFragment: python-earnings-topic-intelligence
+---
+
+# Earnings intelligence with topic graphs in Azure AI Search
+
+![MIT license badge](https://img.shields.io/badge/license-MIT-green.svg)
+
+This sample explores 49 Microsoft earnings-call transcripts with topic graphs in Azure AI Search (preview). The notebook shows two ways to use a topic graph:
+
+- **Navigate.** Walk a topic hierarchy with GQL graph queries, then follow a subtopic's centroid back to the original passages.
+- **Broaden.** Ask one broad question and compare vector search and knowledge base answers with topic graph sampling set to `none`, `diverse`, and `balanced`.
+
+The sample is self-contained. The transcripts are included in [`data/`](data/README.md), and [`setup_sample.py`](setup_sample.py) builds everything else in your own Azure resources.
+
+> Topic graph retrieval is in public preview and is subject to the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
+
+## What's in this sample
+
+| File | Description |
+|------|-------------|
+| `earnings_topic_intelligence.ipynb` | Jupyter notebook that runs the setup, navigates the topic graph, and compares topic graph sampling settings. |
+| `setup_sample.py` | Chunks and embeds the transcripts, builds and labels a topic hierarchy, and creates the indexes, knowledge source, and knowledge base. The notebook calls it; you can also run it directly. |
+| `data/` | The 49 transcripts and their CDLA-Permissive-2.0 license. See [data/README.md](data/README.md) for sources and attribution. |
+| `requirements.txt` | Python package dependencies, including the `azure-search-documents` preview package. |
+| `sample.env` | Environment variable template for configuration. |
+
+## What the setup creates
+
+`setup_sample.py` performs these steps:
+
+1. Splits each transcript into passages of up to 500 words, with a 50-word overlap.
+2. Embeds the passages with your Azure OpenAI embedding deployment.
+3. Clusters the embeddings with k-means into 8 topics, and splits larger topics into up to 4 subtopics.
+4. Asks your chat deployment to write a title and description for each topic.
+5. Creates the topic index and uploads the topic graph as edges: topics, subtopics, their properties, and one centroid vector per leaf topic.
+6. Creates the content index, uploads the passages and their vectors, and links the content index's `contentVector` field to the topic index with a topic graph profile.
+7. Creates a knowledge source with `balanced` topic graph sampling as its default, and a knowledge base that writes cited answers with your chat deployment.
+
+The objects use the `SAMPLE_PREFIX` value (default `earnings-topics`):
+
+| Object | Name |
+|--------|------|
+| Content index | `<prefix>-passages` |
+| Topic index | `<prefix>-topics` |
+| Knowledge source | `<prefix>-ks` |
+| Knowledge base | `<prefix>-kb` |
+
+The k-means method is intentionally simple so that the sample stays self-contained and easy to read. Topic titles come from your chat deployment, so they can vary between runs on different deployments.
+
+Setup is safe to rerun. Embeddings and topic labels are cached in `.cache/`, so later runs don't call Azure OpenAI again for unchanged input. Setup reuses the indexes it created, refreshes their documents, updates its knowledge source and knowledge base, and stops instead of overwriting an existing index, knowledge source, or knowledge base with the same name that it didn't create. To create a separate copy, set a different `SAMPLE_PREFIX`.
+
+## Prerequisites
+
+- An [Azure AI Search service](https://learn.microsoft.com/azure/search/search-create-service-portal) on the Basic tier or higher, in a region that supports agentic retrieval and semantic ranker, with these settings:
+  - [Role-based access control](https://learn.microsoft.com/azure/search/search-security-enable-roles) enabled.
+  - A [system-assigned managed identity](https://learn.microsoft.com/azure/search/search-how-to-managed-identities). The vectorizer and the knowledge base use it to call Azure OpenAI.
+  - [Semantic ranker](https://learn.microsoft.com/azure/search/semantic-how-to-enable-disable) enabled.
+- An Azure OpenAI resource, or a Microsoft Foundry resource with an Azure OpenAI endpoint, with two deployments:
+  - An embedding model, such as `text-embedding-3-large`.
+  - A chat model that [knowledge bases support](https://learn.microsoft.com/azure/search/agentic-retrieval-how-to-create-knowledge-base), such as `gpt-5-mini`.
+- Python 3.10 or later.
+- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), to sign in for keyless authentication.
+
+### Role assignments
+
+The sample uses Microsoft Entra ID authentication and no API keys.
+
+| Identity | Role | Scope | Used for |
+|----------|------|-------|----------|
+| You | Search Service Contributor | Search service | Create indexes, the knowledge source, and the knowledge base. |
+| You | Search Index Data Contributor | Search service | Upload documents and run queries. |
+| You | Cognitive Services OpenAI User | Azure OpenAI resource | Embed passages and label topics during setup. |
+| Search service managed identity | Cognitive Services OpenAI User | Azure OpenAI resource | Vectorize text queries and generate knowledge base answers. |
+
+## Run the sample
+
+1. Sign in to Azure:
+
+   ```bash
+   az login
+   ```
+
+1. Create a virtual environment and install the packages:
+
+   ```bash
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+1. Copy `sample.env` to `.env` and set your endpoints and deployment names.
+
+1. Open `earnings_topic_intelligence.ipynb`, select the `.venv` kernel, and run all cells. The first cell runs the setup. The first run embeds about 1,000 passages and labels about 25 topics, and usually takes a few minutes.
+
+   To run the setup by itself, run `python setup_sample.py`.
+
+## Clean up
+
+The sample leaves its objects in place so that you can rerun the notebook. To remove them, delete the knowledge base, the knowledge source, the content index, and the topic index, in that order. Use the Azure portal or the `delete_knowledge_base`, `delete_knowledge_source`, and `delete_index` methods of `SearchIndexClient`. Delete `.cache/` to remove the local embedding and label caches.
+
+## Documentation
+
+- [Diversify vector query results with a topic graph](https://learn.microsoft.com/azure/search/vector-search-how-to-topic-graph)
+- [Configure topic graph retrieval for a knowledge source](https://learn.microsoft.com/azure/search/agentic-knowledge-source-how-to-topic-graph)
+- [Agentic retrieval in Azure AI Search](https://learn.microsoft.com/azure/search/agentic-retrieval-overview)
+
+## Data license
+
+The sample code is licensed under the MIT license. The earnings-call transcripts in `data/` are licensed under the [Community Data License Agreement - Permissive - Version 2.0](data/LICENSE). See [data/README.md](data/README.md) for sources and attribution.
