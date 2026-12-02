@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="836" viewBox="0 0 960 836" role="img" aria-labelledby="step-4a-topics-take-turns-title step-4a-topics-take-turns-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="806" viewBox="0 0 960 806" role="img" aria-labelledby="step-4a-topics-take-turns-title step-4a-topics-take-turns-desc">
 <title id="step-4a-topics-take-turns-title">Topic diversity changes which passages get a turn</title>
-<desc id="step-4a-topics-take-turns-desc">One query vector with k_nearest_neighbors=50 feeds two candidate lists, shown before semantic reranking. Each candidate is labeled with its nearest topic centroid. With no topics, the first six candidates are ranked by similarity score and all come from topic 10, with scores 0.722 to 0.712. With topic diversity, topics take turns: 10, 11, 14, 17, 6, 12, with scores 0.722 to 0.674. Each passage keeps its own similarity score. diversity_factor, from 0 to 1, sets how far below the leading topic another topic&#x27;s best passage can score and still get a turn. The semantic reranker then picks the top 8 from each pool of 50. Illustrative, from an earlier build of this corpus with 23 leaf topics; your run's topic numbers and counts differ, and the notebook cells print them.</desc>
+<desc id="step-4a-topics-take-turns-desc">One query vector with k_nearest_neighbors=50 feeds two candidate lists, shown before semantic reranking. Each candidate is labeled with its nearest topic centroid. With no topics, the first six candidates are ranked by similarity score and all come from topic 10, with scores 0.722 to 0.712. With topic diversity, topics take turns: 10, 11, 14, 17, 6, 12, with scores 0.722 to 0.674. Each passage keeps its own similarity score. diversity_factor, from 0 to 1, sets how far below the leading topic another topic&#x27;s best passage can score and still get a turn. The semantic reranker then picks the top 8 from each pool of 50. Values were measured from one run of this sample.</desc>
 <defs><marker id="step-4a-topics-take-turns-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
-<rect width="960" height="836" fill="#fafafa"/>
+<rect width="960" height="806" fill="#fafafa"/>
 <g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
 <text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">STEP 4A · HOW TOPICS PICK CANDIDATES</text>
 <text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">Topic diversity changes which passages get a turn</text>
@@ -83,6 +83,5 @@
 <text x="40" y="734" font-size="15" font-weight="400" fill="#424242" text-anchor="start">Each chip is the passage&#x27;s nearest topic centroid. Scores are similarity to the query, unchanged by diversity.</text>
 <text x="40" y="758" font-size="15" font-weight="400" fill="#424242" text-anchor="start">diversity_factor (0 to 1) sets how far below the leading topic another topic&#x27;s best passage can score and still get a turn.</text>
 <text x="40" y="782" font-size="15" font-weight="400" fill="#424242" text-anchor="start">The semantic reranker then picks the top 8 from each pool of 50, so a broader pool can return broader evidence.</text>
-<text x="40" y="818" font-size="13" font-weight="400" fill="#616161" text-anchor="start" font-style="italic">Illustrative, from an earlier build with 23 leaf topics. Your run&#x27;s topics and counts differ; the cells print them.</text>
 </g>
 </svg>

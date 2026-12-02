@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="716" viewBox="0 0 960 716" role="img" aria-labelledby="step-4c-topic-default-title step-4c-topic-default-desc">
 <title id="step-4c-topic-default-title">Topics take turns</title>
-<desc id="step-4c-topic-default-desc">Pipeline: the broad question goes to vector search with topic diversity at the default diversity factor of 0.2, which picks 50 candidates from topics in turns, then the earnings-semantic reranker, then the top 8. A bar chart groups the 50 candidates by nearest topic centroid: 12 of 23 topics appear, each with 1 to 7 candidates; 11 topics have none. The top 8 after reranking span 2 topics: six from topic 10 and two from topic 5. Illustrative, from an earlier build of this corpus with 23 leaf topics; your run's topic numbers and counts differ, and the notebook cells print them.</desc>
+<desc id="step-4c-topic-default-desc">Pipeline: the broad question goes to vector search with topic diversity at the default diversity factor of 0.2, which picks 50 candidates from topics in turns, then the earnings-semantic reranker, then the top 8. A bar chart groups the 50 candidates by nearest topic centroid: 12 of 23 topics appear, each with 1 to 7 candidates; 11 topics have none. The top 8 after reranking span 2 topics: six from topic 10 and two from topic 5. Measured from one run of this sample.</desc>
 <defs><marker id="step-4c-topic-default-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
 <rect width="960" height="716" fill="#fafafa"/>
 <g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
@@ -84,7 +84,7 @@
 <text x="797.0" y="528" font-size="12" font-weight="400" fill="#424242" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">23</text>
 <text x="831.0" y="502" font-size="13" font-weight="400" fill="#9e9e9e" text-anchor="middle">0</text>
 <text x="831.0" y="528" font-size="12" font-weight="400" fill="#424242" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">24</text>
-<text x="62" y="546" font-size="13" font-weight="400" fill="#424242" text-anchor="start">leaf topic (earlier build, 23 centroids)</text>
+<text x="62" y="546" font-size="13" font-weight="400" fill="#424242" text-anchor="start">leaf topic in &lt;prefix&gt;-topics (23 centroids)</text>
 <rect x="40" y="580" width="880" height="84" rx="12" fill="#ffffff" stroke="#d1d1d1" stroke-width="1.5"/>
 <text x="60" y="630" font-size="19" font-weight="700" fill="#242424" text-anchor="start">Top 8 after reranking</text>
 <rect x="290" y="609.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="313.0" y="630" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">5</text>
@@ -96,6 +96,6 @@
 <rect x="614" y="609.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="637.0" y="630" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
 <rect x="668" y="609.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="691.0" y="630" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">5</text>
 <text x="900" y="630" font-size="17" font-weight="700" fill="#00777a" text-anchor="end">2 topics</text>
-<text x="40" y="696" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Illustrative, from an earlier build of this corpus; Step 4a prints your run&#x27;s counts. A topic is the nearest centroid.</text>
+<text x="40" y="696" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Measured from one run of this sample; Step 4a recomputes it. A topic is the nearest of the 23 topic centroids.</text>
 </g>
 </svg>

@@ -1,21 +1,21 @@
-"""Create the search objects used by earnings_intelligence_topics.ipynb.
+"""Create the search objects used by earnings_topic_intelligence.ipynb.
 
 The setup downloads the public Microsoft earnings-call transcripts from the
 Azure-Samples/azure-search-sample-data repository at a pinned commit, splits them
-into passages, embeds the passages with your Azure
-OpenAI embedding deployment, builds a two-level topic hierarchy with k-means,
-names each topic with your chat deployment, and then creates:
+into 841 passages, embeds the passages with your Azure OpenAI
+text-embedding-3-large deployment, and then creates:
 
 * a content index of passages with a vectorizer and semantic configuration
-* a topic index that stores the topic hierarchy as an edge-list graph
+* a topic index loaded with the bundled topic graph in ``topic-graph/``, which the
+  Foundry IQ plugin built from these same passages and embeddings
 * a topic graph profile that links the content index's vector field to the topic index
 * one search index knowledge source and one knowledge base
 
 Every object name starts with ``SAMPLE_PREFIX``. Setup creates objects that don't
 exist and updates only objects whose description marks them as created by this
 sample, so it never overwrites an index, knowledge source, or knowledge base that
-belongs to something else. Transcripts, embeddings, and topic labels are cached in
-``.cache`` so reruns don't repeat downloads or model calls.
+belongs to something else. Transcripts and embeddings are cached in ``.cache`` so
+reruns don't repeat downloads or model calls.
 
 Run it from the notebook, or from a terminal with ``python setup_sample.py``.
 """
@@ -31,7 +31,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
+import tiktoken
 from azure.core import MatchConditions
 from azure.core.exceptions import ResourceNotFoundError
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -69,11 +69,11 @@ from azure.search.documents.knowledgebases.models import KnowledgeRetrievalMinim
 from azure.search.documents.models import BalancedVectorQueryTopicGraph
 from dotenv import load_dotenv
 from openai import AzureOpenAI
-from sklearn.cluster import KMeans
 
 SAMPLE_DIR = Path(__file__).resolve().parent
 CACHE_DIR = SAMPLE_DIR / ".cache"
 CORPUS_DIR = CACHE_DIR / "corpus"
+TOPIC_DOCUMENTS = SAMPLE_DIR / "topic-graph" / "earnings-topics.documents.jsonl"
 
 DATA_COMMIT = "902329750c49e376a164b5f382c85ea01761f2b6"
 DATA_PATH = "Azure-Samples/azure-search-sample-data"
@@ -86,16 +86,15 @@ OWNER_MARKER = "Created by the azure-search-python-samples earnings-topic-intell
 VECTOR_FIELD = "contentVector"
 SEMANTIC_CONFIGURATION = "earnings-semantic"
 TOPIC_PROFILE = "earnings-topics"
-GRAPH_NAME = "earnings-topics"
-GRAPH_ID = "topicgraph:earnings"
 
-CHUNK_WORDS = 500
-CHUNK_OVERLAP_WORDS = 50
-ROOT_TOPICS = 8
-MAX_SUBTOPICS = 4
-MIN_PASSAGES_PER_SUBTOPIC = 40
-LABEL_EXCERPTS = 6
-RANDOM_SEED = 7
+# The bundled topic graph was built from exactly these passages and embeddings.
+# Its leaf-topic centroids live in text-embedding-3-large's 3,072-dimension space,
+# so the passages must be chunked and embedded the same way.
+EMBEDDING_MODEL = "text-embedding-3-large"
+EMBEDDING_DIMENSIONS = 3072
+CHUNK_TOKENS = 800
+CHUNK_OVERLAP_TOKENS = 120
+EXPECTED_PASSAGES = 841
 OPENAI_API_VERSION = "2024-10-21"
 UPLOAD_BATCH_SIZE = 50
 
@@ -131,6 +130,11 @@ class Settings:
         if missing:
             raise RuntimeError(
                 f"Set {', '.join(missing)} in .env or the environment. See sample.env."
+            )
+        if os.environ["AOAI_EMBEDDING_MODEL"] != EMBEDDING_MODEL:
+            raise RuntimeError(
+                f"AOAI_EMBEDDING_MODEL must be {EMBEDDING_MODEL}: the bundled topic graph's "
+                "centroids were computed with that model."
             )
         prefix = os.environ.get("SAMPLE_PREFIX", "earnings-topics").strip().lower()
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,80}[a-z0-9]", prefix):
@@ -185,38 +189,61 @@ def download_corpus(corpus_dir: Path = CORPUS_DIR) -> Path:
     return corpus_dir
 
 
-def load_passages(corpus_dir: Path | None = None) -> list[dict]:
-    """Split each transcript into overlapping word windows.
+def _chunks(text: str, encoding) -> list[str]:
+    """Split text into windows of up to 800 tokens that overlap by 120 tokens.
 
-    Each passage is an exact substring of its transcript, so the source text is
-    never rewritten.
+    A window ends at a paragraph or sentence boundary when one falls in its last
+    100 tokens. This is the chunking the bundled topic graph was built from.
     """
+    tokens = encoding.encode(text, disallowed_special=())
+    pieces = []
+    start = 0
+    while start < len(tokens):
+        end = min(start + CHUNK_TOKENS, len(tokens))
+        if end < len(tokens):
+            tail = encoding.decode(tokens[max(start, end - 100) : end])
+            boundary = max(tail.rfind("\n\n"), tail.rfind(". "))
+            if boundary >= 0:
+                suffix = len(encoding.encode(tail[boundary + 2 :], disallowed_special=()))
+                end = max(start + CHUNK_TOKENS // 2, end - suffix)
+        content = encoding.decode(tokens[start:end]).strip()
+        while len(encoding.encode(content, disallowed_special=())) > CHUNK_TOKENS:
+            end -= 1
+            content = encoding.decode(tokens[start:end]).strip()
+        if content:
+            pieces.append(content)
+        if end == len(tokens):
+            break
+        start = end - CHUNK_OVERLAP_TOKENS
+    return pieces
+
+
+def load_passages(corpus_dir: Path | None = None) -> list[dict]:
+    """Split each transcript into the 841 passages that the bundled topic graph describes."""
     corpus_dir = corpus_dir or download_corpus()
+    encoding = tiktoken.get_encoding("cl100k_base")
     passages = []
-    step = CHUNK_WORDS - CHUNK_OVERLAP_WORDS
     for path in sorted(corpus_dir.glob("FY*Q*.txt")):
         match = re.fullmatch(r"FY(\d{2})Q([1-4])", path.stem)
         if not match:
             continue
         year, quarter = match.groups()
-        text = path.read_text(encoding="utf-8")
-        words = [word.span() for word in re.finditer(r"\S+", text)]
-        for number, start in enumerate(range(0, len(words), step)):
-            end = min(start + CHUNK_WORDS, len(words))
+        for number, content in enumerate(_chunks(path.read_text(encoding="utf-8"), encoding)):
             passages.append(
                 {
-                    "id": f"{path.stem}-{number:03d}",
+                    "id": f"{path.stem}-{number:04d}",
                     "title": f"Microsoft FY{year} Q{quarter} earnings call",
-                    "content": text[words[start][0] : words[end - 1][1]],
+                    "content": content,
                     "fiscalYear": 2000 + int(year),
                     "fiscalQuarter": path.stem,
                     "sourceUrl": SOURCE_URL.format(file_name=path.name),
                 }
             )
-            if end == len(words):
-                break
-    if not passages:
-        raise RuntimeError(f"No transcripts found in {corpus_dir}.")
+    if len(passages) != EXPECTED_PASSAGES:
+        raise RuntimeError(
+            f"Expected {EXPECTED_PASSAGES} passages but found {len(passages)}. "
+            f"Delete {corpus_dir} and rerun to download the transcripts again."
+        )
     return passages
 
 
@@ -244,7 +271,7 @@ def openai_client(settings: Settings, credential) -> AzureOpenAI:
     )
 
 
-def embed_passages(settings: Settings, client: AzureOpenAI, passages: list[dict]) -> np.ndarray:
+def embed_passages(settings: Settings, client: AzureOpenAI, passages: list[dict]) -> list[list[float]]:
     """Return one embedding per passage, reusing cached vectors for the same model and text."""
     CACHE_DIR.mkdir(exist_ok=True)
     cache_path = CACHE_DIR / f"embeddings-{_slug(settings.embedding_model)}-{_slug(settings.embedding_deployment)}.jsonl"
@@ -272,177 +299,21 @@ def embed_passages(settings: Settings, client: AzureOpenAI, passages: list[dict]
                 cache[key(passage)] = item.embedding
                 file.write(json.dumps({"key": key(passage), "vector": item.embedding}) + "\n")
 
-    vectors = np.array([cache[key(passage)] for passage in passages], dtype=np.float32)
-    if vectors.ndim != 2:
-        raise RuntimeError(f"Cached embeddings in {cache_path} have mixed dimensions. Delete the file and rerun.")
+    vectors = [cache[key(passage)] for passage in passages]
+    if any(len(vector) != EMBEDDING_DIMENSIONS for vector in vectors):
+        raise RuntimeError(
+            f"{settings.embedding_deployment} must return {EMBEDDING_DIMENSIONS}-dimension "
+            f"{EMBEDDING_MODEL} embeddings. Check the deployment, delete {cache_path}, and rerun."
+        )
     return vectors
 
 
-def _normalize(vectors: np.ndarray) -> np.ndarray:
-    return vectors / np.linalg.norm(vectors, axis=-1, keepdims=True)
-
-
-# ---------------------------------------------------------------------------
-# Topic hierarchy
-# ---------------------------------------------------------------------------
-
-
-def build_topics(vectors: np.ndarray) -> list[dict]:
-    """Cluster passages into root topics, then split large roots into subtopics.
-
-    Returns topics in ID order. Each topic has ``id``, ``level``, ``parent``,
-    ``members`` (passage positions), ``proportion``, and ``centroid``. Leaf topics
-    (subtopics, and root topics without subtopics) partition all passages.
-    """
-    unit = _normalize(vectors)
-    count = len(unit)
-
-    def cluster(rows: np.ndarray, k: int) -> list[np.ndarray]:
-        labels = KMeans(n_clusters=k, random_state=RANDOM_SEED, n_init=10).fit_predict(unit[rows])
-        groups = [rows[labels == label] for label in range(k)]
-        return sorted(groups, key=lambda group: (-len(group), int(group.min())))
-
-    def topic(topic_id: int, level: int, parent: int | None, members: np.ndarray) -> dict:
-        return {
-            "id": f"topic:{topic_id}",
-            "level": level,
-            "parent": None if parent is None else f"topic:{parent}",
-            "members": members.tolist(),
-            "proportion": len(members) / count,
-            "centroid": _normalize(unit[members].mean(axis=0)).tolist(),
-        }
-
-    roots = cluster(np.arange(count), ROOT_TOPICS)
-    topics = [topic(number, 0, None, members) for number, members in enumerate(roots)]
-    next_id = len(topics)
-    for parent_number, members in enumerate(roots):
-        k = min(MAX_SUBTOPICS, len(members) // MIN_PASSAGES_PER_SUBTOPIC)
-        if k < 2:
-            continue
-        for child in cluster(members, k):
-            topics.append(topic(next_id, 1, parent_number, child))
-            next_id += 1
-
-    parents = {t["parent"] for t in topics if t["parent"]}
-    for t in topics:
-        t["is_leaf"] = t["id"] not in parents
-    return topics
-
-
-def label_topics(settings: Settings, client: AzureOpenAI, topics: list[dict], passages: list[dict], vectors: np.ndarray) -> None:
-    """Ask the chat deployment for a title and description of each topic, using cached labels when available."""
-    CACHE_DIR.mkdir(exist_ok=True)
-    cache_path = CACHE_DIR / f"topic-labels-{_slug(settings.gpt_deployment)}.json"
-    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
-    unit = _normalize(vectors)
-
-    new_labels = 0
-    for t in topics:
-        members = np.array(t["members"])
-        closest = members[np.argsort(-(unit[members] @ np.array(t["centroid"])))[:LABEL_EXCERPTS]]
-        excerpts = "\n\n".join(
-            f"[{passages[i]['fiscalQuarter']}] {passages[i]['content'][:800]}" for i in closest
-        )
-        key = _sha256(settings.gpt_model, excerpts)
-        if key not in cache:
-            response = client.chat.completions.create(
-                model=settings.gpt_deployment,
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": "topic_label",
-                        "strict": True,
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "title": {"type": "string"},
-                                "description": {"type": "string"},
-                            },
-                            "required": ["title", "description"],
-                            "additionalProperties": False,
-                        },
-                    },
-                },
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You name clusters of passages from Microsoft quarterly earnings calls. "
-                            "Return JSON with 'title' (at most six words) and 'description' "
-                            "(one sentence, at most 30 words). Use only the excerpts provided."
-                        ),
-                    },
-                    {"role": "user", "content": f"Excerpts closest to the cluster center:\n\n{excerpts}"},
-                ],
-            )
-            label = json.loads(response.choices[0].message.content)
-            cache[key] = {"title": str(label["title"]).strip(), "description": str(label["description"]).strip()}
-            new_labels += 1
-        t.update(cache[key])
-
-    if new_labels:
-        cache_path.write_text(json.dumps(cache, indent=2), encoding="utf-8")
-        print(f"Labeled {new_labels} topics with {settings.gpt_deployment}.")
-
-
-def graph_documents(topics: list[dict]) -> list[dict]:
-    """Convert topics to edge-list rows: hierarchy edges, topic properties, and leaf centroids."""
-    titles = {t["id"]: t["title"] for t in topics}
-    rows = []
-
-    def edge(subject_id, subject_type, subject_name, predicate, **values) -> None:
-        object_id = values.get("object_id", "")
-        row = {
-                "id": _sha256(GRAPH_NAME, subject_id, predicate, object_id),
-                "graph_name": GRAPH_NAME,
-                "subject": subject_name,
-                "subject_id": subject_id,
-                "subject_type": subject_type,
-                "subject_id_display_name": subject_name,
-                "predicate": predicate,
-                "object": values.get("object", ""),
-                "object_id": object_id,
-                "object_type": values.get("object_type", ""),
-                "object_id_display_name": values.get("object_id_display_name", ""),
-                "object_string": values.get("object_string"),
-                "object_double": values.get("object_double"),
-                "edge_confidence": 1.0,
-                "s_confidence": 1.0,
-                "p_confidence": 1.0,
-                "o_confidence": 1.0,
-                "chunk_id": "",
-                "parent_id": "",
-                "object_vector": values.get("object_vector"),
-            }
-        # Omit empty optional values; vector fields can't be null.
-        rows.append({key: value for key, value in row.items() if value is not None})
-
-    def link(subject_id, subject_type, subject_name, predicate, object_id, object_type, object_name) -> None:
-        edge(
-            subject_id, subject_type, subject_name, predicate,
-            object=object_name, object_id=object_id, object_type=object_type,
-            object_id_display_name=object_name,
-        )
-
-    for t in topics:
-        if t["level"] == 0:
-            link(GRAPH_ID, "TopicGraph", GRAPH_NAME, "HasRootTopic", t["id"], "Topic", t["title"])
-        else:
-            link(t["parent"], "Topic", titles[t["parent"]], "HasSubTopic", t["id"], "Topic", t["title"])
-
-        for name in ("title", "description"):
-            edge(t["id"], "Topic", t["title"], f"prop:{name}",
-                 object=t[name], object_string=t[name], object_type="xsd:string")
-        edge(t["id"], "Topic", t["title"], "prop:level",
-             object=str(t["level"]), object_double=float(t["level"]), object_type="xsd:integer")
-        edge(t["id"], "Topic", t["title"], "prop:proportion",
-             object=f"{t['proportion']:.6f}", object_double=t["proportion"], object_type="xsd:double")
-
-        if t["is_leaf"]:
-            vector_id = t["id"].replace("topic:", "vector:")
-            edge(t["id"], "Topic", t["title"], "HasCentroidVector",
-                 object=vector_id, object_id=vector_id, object_type="Vector",
-                 object_id_display_name=vector_id, object_vector=t["centroid"])
+def load_topic_documents(path: Path = TOPIC_DOCUMENTS) -> list[dict]:
+    """Read the bundled topic graph that the Foundry IQ plugin built for these passages."""
+    with path.open(encoding="utf-8") as file:
+        rows = [json.loads(line) for line in file if line.strip()]
+    for row in rows:
+        row.pop("@search.action", None)
     return rows
 
 
@@ -724,26 +595,20 @@ def build_sample(settings: Settings | None = None, credential=None) -> Settings:
 
     aoai = openai_client(settings, credential)
     vectors = embed_passages(settings, aoai, passages)
-    topics = build_topics(vectors)
-    label_topics(settings, aoai, topics, passages, vectors)
-    print(
-        f"Built {sum(t['level'] == 0 for t in topics)} topics and {sum(t['level'] == 1 for t in topics)} subtopics "
-        f"({sum(t['is_leaf'] for t in topics)} leaf topics with centroids)"
-    )
 
     index_client = SearchIndexClient(settings.search_endpoint, credential)
-    dimensions = vectors.shape[1]
+    dimensions = EMBEDDING_DIMENSIONS
 
     ensure_index(index_client, topic_index_definition(settings, dimensions), "object_vector")
-    topic_rows = graph_documents(topics)
+    topic_rows = load_topic_documents()
     topic_client = SearchClient(settings.search_endpoint, settings.topic_index, credential)
     upload(topic_client, topic_rows)
     remove_stale(topic_client, {row["id"] for row in topic_rows})
     wait_for_count(topic_client, len(topic_rows))
-    print(f"Uploaded {len(topic_rows)} topic graph rows to {settings.topic_index}")
+    print(f"Uploaded {len(topic_rows)} topic graph rows from {TOPIC_DOCUMENTS.name} to {settings.topic_index}")
 
     ensure_index(index_client, content_index_definition(settings, dimensions), VECTOR_FIELD)
-    documents = [dict(passage, **{VECTOR_FIELD: vector.tolist()}) for passage, vector in zip(passages, vectors)]
+    documents = [dict(passage, **{VECTOR_FIELD: vector}) for passage, vector in zip(passages, vectors)]
     content_client = SearchClient(settings.search_endpoint, settings.content_index, credential)
     upload(content_client, documents)
     remove_stale(content_client, {doc["id"] for doc in documents})

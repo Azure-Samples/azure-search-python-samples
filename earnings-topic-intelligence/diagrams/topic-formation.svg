@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="684" viewBox="0 0 960 684" role="img" aria-labelledby="topic-formation-title topic-formation-desc">
 <title id="topic-formation-title">Topics come from clustering passage embeddings</title>
-<desc id="topic-formation-desc">Topics are formed in two steps. Step 1, cluster similar passages: passages with similar embeddings group into a broad cluster, which splits into tighter clusters A and B; cluster C stands alone. Step 2, turn clusters into topics: each level of clusters becomes a level of topics. The broad cluster becomes a level 0 broad topic with level 1 subtopics A and B, and cluster C becomes level 0 topic C with no subtopics. An LLM names and describes each topic. Each leaf topic, subtopic A, subtopic B, and topic C, stores a centroid: the embedding at the center of its passages. In this sample, built by the setup: 978 passages in the content index, and in the topic index 8 level 0 topics, 17 level 1 subtopics, and 19 centroids, one per leaf topic. setup_sample.py clusters with k-means, and your chat deployment names and describes each topic. Counts are from one run.</desc>
+<desc id="topic-formation-desc">Topics are formed in two steps. Step 1, cluster similar passages: each passage is linked to its most similar passages by embedding. Strongly linked passages group into a broad cluster, which splits into tighter clusters A and B; cluster C stands alone. Step 2, turn clusters into topics: each level of clusters becomes a level of topics. The broad cluster becomes a level 0 broad topic with level 1 subtopics A and B, and cluster C becomes level 0 topic C with no subtopics. An LLM names and describes each topic. Each leaf topic, subtopic A, subtopic B, and topic C, stores a centroid: the embedding at the center of its passages. In this notebook, built ahead of time: 841 passages in Source Passages, and in the Topic Index 11 level 0 topics, 14 level 1 subtopics, and 23 centroids, one per leaf topic. Built by the Foundry IQ plugin&#x27;s topic-graph-build skill; a chat model names and describes each topic.</desc>
 <defs><marker id="topic-formation-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
 <rect width="960" height="684" fill="#fafafa"/>
 <g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
@@ -81,23 +81,23 @@
 <text x="500" y="470" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Leaf topics store a centroid: the embedding</text>
 <text x="500" y="490" font-size="14" font-weight="400" fill="#424242" text-anchor="start">at the center of their passages.</text>
 <line x1="40" y1="512" x2="920" y2="512" stroke="#d1d1d1"/>
-<text x="40" y="538" font-size="14" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">IN THIS SAMPLE · BUILT BY THE SETUP</text>
+<text x="40" y="538" font-size="14" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">IN THIS NOTEBOOK · BUILT AHEAD OF TIME</text>
 <rect x="40" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
-<text x="56" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">978</text>
+<text x="56" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">841</text>
 <text x="123" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">passages</text>
-<text x="56" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Content index</text>
+<text x="56" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Source Passages</text>
 <rect x="265" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
-<text x="281" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">8</text>
+<text x="281" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">11</text>
 <text x="329" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">topics</text>
 <text x="281" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Topic Index, level 0</text>
 <rect x="490" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
-<text x="506" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">17</text>
+<text x="506" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">14</text>
 <text x="554" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">subtopics</text>
 <text x="506" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Topic Index, level 1</text>
 <rect x="715" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
-<text x="731" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">19</text>
+<text x="731" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">23</text>
 <text x="779" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">centroids</text>
 <text x="731" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">one per leaf topic</text>
-<text x="40" y="662" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Built by setup_sample.py with k-means; your chat deployment names and describes each topic. Counts from one run.</text>
+<text x="40" y="662" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Built by the Foundry IQ plugin&#x27;s topic-graph-build skill; a chat model names and describes each topic.</text>
 </g>
 </svg>

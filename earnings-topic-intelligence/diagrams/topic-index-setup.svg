@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" role="img" aria-labelledby="topic-index-setup-title topic-index-setup-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="598" viewBox="0 0 960 598" role="img" aria-labelledby="topic-index-setup-title topic-index-setup-desc">
 <title id="topic-index-setup-title">One topic index, one set of passages</title>
-<desc id="topic-index-setup-desc">Index setup: one topic index, one set of passages. The topic index, &lt;prefix&gt;-topics, built by setup_sample.py, holds 8 topics, 17 subtopics, and 19 centroids, one per leaf topic. Steps 1-3 browse it with GQL over the HasRootTopic, HasSubTopic, and HasCentroidVector edges. Step 4 uses it through the topic profile earnings-topics on contentVector to spread vector search across topics. Both lead to the content index, &lt;prefix&gt;-passages, by finding the passages nearest each centroid: 978 passages from 49 Microsoft earnings calls, FY14 Q4 to FY26 Q4. Counts are from one run of the setup.</desc>
+<desc id="topic-index-setup-desc">Index setup: one topic index, one set of passages. The Topic Index, &lt;prefix&gt;-topics, built by the Foundry IQ plugin&#x27;s topic-graph-build skill, holds 11 topics, 14 subtopics, and 23 centroids, one per leaf topic. Steps 1-3 browse it with GQL over the HasRootTopic, HasSubTopic, and HasCentroidVector edges. Step 4 uses it through the topic profile earnings-topics on contentVector to spread vector search across topics. Both lead to Source Passages, &lt;prefix&gt;-passages, by finding the passages nearest each centroid: 841 passages from 49 Microsoft earnings calls, FY14 Q4 to FY26 Q4.</desc>
 <defs><marker id="topic-index-setup-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
-<rect width="960" height="628" fill="#fafafa"/>
+<rect width="960" height="598" fill="#fafafa"/>
 <g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
 <text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">INDEX SETUP</text>
 <text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">One topic index, one set of passages</text>
 <text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">Topics and subtopics sit in the Topic Index. Their centroids lead to passages.</text>
 <rect x="40" y="150" width="880" height="270" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
 <text x="64" y="186" font-size="22" font-weight="700" fill="#242424" text-anchor="start">Topic Index</text>
-<text x="64" y="210" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-topics · built by setup_sample.py</text>
+<text x="64" y="210" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-topics · built by topic-graph-build</text>
 <line x1="96" y1="262" x2="70" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
 <line x1="96" y1="262" x2="122" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
 <line x1="200" y1="262" x2="174" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
@@ -28,10 +28,10 @@
 <circle cx="122" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
 <circle cx="174" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
 <circle cx="226" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
-<text x="400" y="268" font-size="17" font-weight="600" fill="#242424" text-anchor="start">8 topics</text>
-<text x="400" y="332" font-size="17" font-weight="600" fill="#242424" text-anchor="start">17 subtopics</text>
+<text x="400" y="268" font-size="17" font-weight="600" fill="#242424" text-anchor="start">11 topics</text>
+<text x="400" y="332" font-size="17" font-weight="600" fill="#242424" text-anchor="start">14 subtopics</text>
 <rect x="405.0" y="381" width="6.0" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="411.0" y="381" width="6.0" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="417.0" y="381" width="6.0" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="423.0" y="381" width="6.0" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="429.0" y="381" width="6.0" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M405.0,378 h-3 v16 h3 M435.0,378 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
-<text x="446" y="392" font-size="17" font-weight="600" fill="#8a5a00" text-anchor="start">19 centroids</text>
+<text x="446" y="392" font-size="17" font-weight="600" fill="#8a5a00" text-anchor="start">23 centroids</text>
 <text x="400" y="412" font-size="14" font-weight="400" fill="#424242" text-anchor="start">vectors, one per leaf topic</text>
 <rect x="560" y="236" width="336" height="76" rx="10" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.5"/>
 <text x="578" y="267" font-size="16" font-weight="700" fill="#242424" text-anchor="start">Steps 1-3 · Browse with GQL</text>
@@ -42,10 +42,9 @@
 <line x1="480" y1="420" x2="480" y2="474" stroke="#424242" stroke-width="2" marker-end="url(#topic-index-setup-arrow)"/>
 <text x="494" y="452" font-size="15" font-weight="400" fill="#424242" text-anchor="start">passages nearest each centroid</text>
 <rect x="40" y="478" width="880" height="92" rx="12" fill="#eaf6ea" stroke="#107c10" stroke-width="2"/>
-<text x="64" y="516" font-size="22" font-weight="700" fill="#242424" text-anchor="start">Content index</text>
+<text x="64" y="516" font-size="22" font-weight="700" fill="#242424" text-anchor="start">Source Passages</text>
 <text x="64" y="542" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-passages</text>
-<text x="896" y="516" font-size="22" font-weight="700" fill="#107c10" text-anchor="end">978 passages</text>
+<text x="896" y="516" font-size="22" font-weight="700" fill="#107c10" text-anchor="end">841 passages</text>
 <text x="896" y="542" font-size="15" font-weight="400" fill="#424242" text-anchor="end">49 Microsoft earnings calls, FY14 Q4 to FY26 Q4</text>
-<text x="40" y="610" font-size="13" font-weight="400" fill="#616161" text-anchor="start" font-style="italic">Counts from one run of setup_sample.py.</text>
 </g>
 </svg>

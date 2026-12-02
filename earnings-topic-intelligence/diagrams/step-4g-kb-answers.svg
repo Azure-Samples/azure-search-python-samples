@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="step-4g-kb-answers-title step-4g-kb-answers-desc">
 <title id="step-4g-kb-answers-title">Same question, different evidence, different answers</title>
-<desc id="step-4g-kb-answers-desc">One broad question is sent as the same fixed intent with minimal reasoning to one knowledge base, four times. Each request overrides the knowledge source&#x27;s topicGraph with a different setting; the same chat deployment writes each answer. Each column shows the nearest topics of the passages the answer cites. No topics: topics 10, 11, 14, and 18. Topic default, diversity factor 0.2: topics 10, 11, 12, 14, and 18. Diversity 0.8: topics 9, 10, 11, 14, and 18. Balanced: topics 10, 11, 12, and 18. Illustrative, from an earlier build of this corpus with 23 leaf topics; answers vary between runs.</desc>
+<desc id="step-4g-kb-answers-desc">One broad question is sent as the same fixed intent with minimal reasoning to one knowledge base, four times. Each request overrides the knowledge source&#x27;s topicGraph with a different setting; the same chat deployment writes each answer. Each column shows the nearest topics of the passages the answer cites. No topics: topics 10, 11, 14, and 18. Topic default, diversity factor 0.2: topics 10, 11, 12, 14, and 18. Diversity 0.8: topics 9, 10, 11, 14, and 18. Balanced: topics 10, 11, 12, and 18. One sample run; answers vary between runs.</desc>
 <defs><marker id="step-4g-kb-answers-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
 <rect width="960" height="640" fill="#fafafa"/>
 <g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
@@ -70,6 +70,6 @@
 <rect x="851" y="447.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="874.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">12</text>
 <rect x="731" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="754.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">18</text>
 <text x="731" y="558" font-size="15" font-weight="400" fill="#424242" text-anchor="start">4 topics cited</text>
-<text x="40" y="618" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Illustrative, from an earlier build; answers vary between runs. Each chip is the nearest topic of a passage the answer cites.</text>
+<text x="40" y="618" font-size="14" font-weight="400" fill="#424242" text-anchor="start">One sample run; answers vary between runs. Each chip is the nearest topic of a passage the answer cites.</text>
 </g>
 </svg>
