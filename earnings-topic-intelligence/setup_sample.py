@@ -1,7 +1,8 @@
 """Create the search objects used by earnings_intelligence_topics.ipynb.
 
-The setup is self-contained: it reads the bundled earnings-call transcripts in
-``data/corpus``, splits them into passages, embeds the passages with your Azure
+The setup downloads the public Microsoft earnings-call transcripts from the
+Azure-Samples/azure-search-sample-data repository at a pinned commit, splits them
+into passages, embeds the passages with your Azure
 OpenAI embedding deployment, builds a two-level topic hierarchy with k-means,
 names each topic with your chat deployment, and then creates:
 
@@ -13,8 +14,8 @@ names each topic with your chat deployment, and then creates:
 Every object name starts with ``SAMPLE_PREFIX``. Setup creates objects that don't
 exist and updates only objects whose description marks them as created by this
 sample, so it never overwrites an index, knowledge source, or knowledge base that
-belongs to something else. Embeddings and topic labels are cached in ``.cache`` so
-reruns don't repeat model calls.
+belongs to something else. Transcripts, embeddings, and topic labels are cached in
+``.cache`` so reruns don't repeat downloads or model calls.
 
 Run it from the notebook, or from a terminal with ``python setup_sample.py``.
 """
@@ -26,6 +27,7 @@ import json
 import os
 import re
 import time
+import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -70,14 +72,15 @@ from openai import AzureOpenAI
 from sklearn.cluster import KMeans
 
 SAMPLE_DIR = Path(__file__).resolve().parent
-CORPUS_DIR = SAMPLE_DIR / "data" / "corpus"
 CACHE_DIR = SAMPLE_DIR / ".cache"
+CORPUS_DIR = CACHE_DIR / "corpus"
 
 DATA_COMMIT = "902329750c49e376a164b5f382c85ea01761f2b6"
-SOURCE_URL = (
-    "https://github.com/Azure-Samples/azure-search-sample-data/blob/"
-    f"{DATA_COMMIT}/microsoft-earnings-calls/corpus/{{file_name}}"
-)
+DATA_PATH = "Azure-Samples/azure-search-sample-data"
+SOURCE_URL = f"https://github.com/{DATA_PATH}/blob/{DATA_COMMIT}/microsoft-earnings-calls/corpus/{{file_name}}"
+DOWNLOAD_URL = f"https://raw.githubusercontent.com/{DATA_PATH}/{DATA_COMMIT}/microsoft-earnings-calls/corpus/{{file_name}}"
+# FY14 Q4 through FY26 Q4: the 49 transcripts in the dataset.
+TRANSCRIPTS = ["FY14Q4.txt"] + [f"FY{year}Q{quarter}.txt" for year in range(15, 27) for quarter in range(1, 5)]
 OWNER_MARKER = "Created by the azure-search-python-samples earnings-topic-intelligence sample."
 
 VECTOR_FIELD = "contentVector"
@@ -167,12 +170,28 @@ class Settings:
 # ---------------------------------------------------------------------------
 
 
-def load_passages(corpus_dir: Path = CORPUS_DIR) -> list[dict]:
+def download_corpus(corpus_dir: Path = CORPUS_DIR) -> Path:
+    """Download the transcripts from GitHub at the pinned commit, skipping cached files."""
+    corpus_dir.mkdir(parents=True, exist_ok=True)
+    missing = [name for name in TRANSCRIPTS if not (corpus_dir / name).exists()]
+    if missing:
+        print(f"Downloading {len(missing)} transcripts from {DATA_PATH}@{DATA_COMMIT[:7]}")
+    for name in missing:
+        with urllib.request.urlopen(DOWNLOAD_URL.format(file_name=name), timeout=60) as response:
+            data = response.read()
+        temp = corpus_dir / f"{name}.tmp"
+        temp.write_bytes(data)
+        temp.replace(corpus_dir / name)
+    return corpus_dir
+
+
+def load_passages(corpus_dir: Path | None = None) -> list[dict]:
     """Split each transcript into overlapping word windows.
 
-    Each passage is an exact substring of its transcript, so the bundled text is
+    Each passage is an exact substring of its transcript, so the source text is
     never rewritten.
     """
+    corpus_dir = corpus_dir or download_corpus()
     passages = []
     step = CHUNK_WORDS - CHUNK_OVERLAP_WORDS
     for path in sorted(corpus_dir.glob("FY*Q*.txt")):
@@ -701,7 +720,7 @@ def build_sample(settings: Settings | None = None, credential=None) -> Settings:
     credential = credential or DefaultAzureCredential()
 
     passages = load_passages()
-    print(f"Loaded {len(passages)} passages from {len(list(CORPUS_DIR.glob('FY*Q*.txt')))} transcripts")
+    print(f"Loaded {len(passages)} passages from {len(TRANSCRIPTS)} transcripts")
 
     aoai = openai_client(settings, credential)
     vectors = embed_passages(settings, aoai, passages)

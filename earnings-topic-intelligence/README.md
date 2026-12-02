@@ -20,7 +20,7 @@ This sample explores 49 Microsoft earnings-call transcripts with topic graphs in
 - **Navigate.** Walk a topic hierarchy with GQL graph queries, then follow a subtopic's centroid back to the original passages.
 - **Broaden.** Ask one broad question and compare vector search and knowledge base answers with topic graph sampling set to `none`, `diverse`, and `balanced`.
 
-The sample is self-contained. The transcripts are included in [`data/`](data/README.md), and [`setup_sample.py`](setup_sample.py) builds everything else in your own Azure resources.
+The sample uses the public [Microsoft earnings calls dataset](https://github.com/Azure-Samples/azure-search-sample-data/tree/902329750c49e376a164b5f382c85ea01761f2b6/microsoft-earnings-calls) in place: [`setup_sample.py`](setup_sample.py) downloads the transcripts from GitHub at a pinned commit and builds everything else in your own Azure resources.
 
 > Topic graph retrieval is in public preview and is subject to the [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
 
@@ -29,8 +29,7 @@ The sample is self-contained. The transcripts are included in [`data/`](data/REA
 | File | Description |
 |------|-------------|
 | `earnings_topic_intelligence.ipynb` | Jupyter notebook that runs the setup, navigates the topic graph, and compares topic graph sampling settings. |
-| `setup_sample.py` | Chunks and embeds the transcripts, builds and labels a topic hierarchy, and creates the indexes, knowledge source, and knowledge base. The notebook calls it; you can also run it directly. |
-| `data/` | The 49 transcripts and their CDLA-Permissive-2.0 license. See [data/README.md](data/README.md) for sources and attribution. |
+| `setup_sample.py` | Downloads, chunks, and embeds the transcripts, builds and labels a topic hierarchy, and creates the indexes, knowledge source, and knowledge base. The notebook calls it; you can also run it directly. |
 | `requirements.txt` | Python package dependencies, including the `azure-search-documents` preview package. |
 | `sample.env` | Environment variable template for configuration. |
 
@@ -38,13 +37,14 @@ The sample is self-contained. The transcripts are included in [`data/`](data/REA
 
 `setup_sample.py` performs these steps:
 
-1. Splits each transcript into passages of up to 500 words, with a 50-word overlap.
-2. Embeds the passages with your Azure OpenAI embedding deployment.
-3. Clusters the embeddings with k-means into 8 topics, and splits larger topics into up to 4 subtopics.
-4. Asks your chat deployment to write a title and description for each topic.
-5. Creates the topic index and uploads the topic graph as edges: topics, subtopics, their properties, and one centroid vector per leaf topic.
-6. Creates the content index, uploads the passages and their vectors, and links the content index's `contentVector` field to the topic index with a topic graph profile.
-7. Creates a knowledge source with `balanced` topic graph sampling as its default, and a knowledge base that writes cited answers with your chat deployment.
+1. Downloads the 49 transcripts (`FY14Q4.txt` through `FY26Q4.txt`) from the dataset's `corpus/` folder at commit `902329750c49e376a164b5f382c85ea01761f2b6`.
+2. Splits each transcript into passages of up to 500 words, with a 50-word overlap.
+3. Embeds the passages with your Azure OpenAI embedding deployment.
+4. Clusters the embeddings with k-means into 8 topics, and splits larger topics into up to 4 subtopics.
+5. Asks your chat deployment to write a title and description for each topic.
+6. Creates the topic index and uploads the topic graph as edges: topics, subtopics, their properties, and one centroid vector per leaf topic.
+7. Creates the content index, uploads the passages and their vectors, and links the content index's `contentVector` field to the topic index with a topic graph profile.
+8. Creates a knowledge source with `balanced` topic graph sampling as its default, and a knowledge base that writes cited answers with your chat deployment.
 
 The objects use the `SAMPLE_PREFIX` value (default `earnings-topics`):
 
@@ -55,9 +55,9 @@ The objects use the `SAMPLE_PREFIX` value (default `earnings-topics`):
 | Knowledge source | `<prefix>-ks` |
 | Knowledge base | `<prefix>-kb` |
 
-The k-means method is intentionally simple so that the sample stays self-contained and easy to read. Topic titles come from your chat deployment, so they can vary between runs on different deployments.
+The k-means method is intentionally simple so that the sample is easy to read and needs no extra services. Topic titles come from your chat deployment, so they can vary between runs on different deployments.
 
-Setup is safe to rerun. Embeddings and topic labels are cached in `.cache/`, so later runs don't call Azure OpenAI again for unchanged input. Setup reuses the indexes it created, refreshes their documents, updates its knowledge source and knowledge base, and stops instead of overwriting an existing index, knowledge source, or knowledge base with the same name that it didn't create. To create a separate copy, set a different `SAMPLE_PREFIX`.
+Setup is safe to rerun. Transcripts, embeddings, and topic labels are cached in `.cache/`, so later runs don't download the data or call Azure OpenAI again for unchanged input. Setup reuses the indexes it created, refreshes their documents, updates its knowledge source and knowledge base, and stops instead of overwriting an existing index, knowledge source, or knowledge base with the same name that it didn't create. To create a separate copy, set a different `SAMPLE_PREFIX`.
 
 ## Prerequisites
 
@@ -68,7 +68,7 @@ Setup is safe to rerun. Embeddings and topic labels are cached in `.cache/`, so 
 - An Azure OpenAI resource, or a Microsoft Foundry resource with an Azure OpenAI endpoint, with two deployments:
   - An embedding model, such as `text-embedding-3-large`.
   - A chat model that [knowledge bases support](https://learn.microsoft.com/azure/search/agentic-retrieval-how-to-create-knowledge-base), such as `gpt-5-mini`.
-- Python 3.10 or later.
+- Python 3.10 or later, and internet access to download the transcripts from GitHub.
 - The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli), to sign in for keyless authentication.
 
 ### Role assignments
@@ -117,4 +117,4 @@ The sample leaves its objects in place so that you can rerun the notebook. To re
 
 ## Data license
 
-The sample code is licensed under the MIT license. The earnings-call transcripts in `data/` are licensed under the [Community Data License Agreement - Permissive - Version 2.0](data/LICENSE). See [data/README.md](data/README.md) for sources and attribution.
+The sample code is licensed under the MIT license. The sample doesn't include the earnings-call transcripts; it downloads them from [Azure-Samples/azure-search-sample-data](https://github.com/Azure-Samples/azure-search-sample-data/tree/902329750c49e376a164b5f382c85ea01761f2b6/microsoft-earnings-calls). That dataset is licensed under the [Community Data License Agreement - Permissive - Version 2.0](https://github.com/Azure-Samples/azure-search-sample-data/blob/902329750c49e376a164b5f382c85ea01761f2b6/microsoft-earnings-calls/LICENSE). See the [dataset README](https://github.com/Azure-Samples/azure-search-sample-data/blob/902329750c49e376a164b5f382c85ea01761f2b6/microsoft-earnings-calls/README.md) for sources and attribution.
