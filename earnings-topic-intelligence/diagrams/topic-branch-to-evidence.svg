@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="506" viewBox="0 0 960 506" role="img" aria-labelledby="topic-branch-to-evidence-title topic-branch-to-evidence-desc">
+<title id="topic-branch-to-evidence-title">Walk one branch of the topic graph</title>
+<desc id="topic-branch-to-evidence-desc">Steps 1-3 walk one branch of the topic graph. Step 1 follows HasRootTopic from the TopicGraph node to the topic Intelligent Cloud and Commercial Shift, one of 8 topics. Step 2 follows HasSubTopic to the subtopic Hybrid Cloud and Azure Margins, one of 4 subtopics. Step 3 follows HasCentroidVector to the subtopic&#x27;s centroid, searches the content index for its 105 nearest passages, and keeps the 2 from FY24. Example values from one run; your topic titles and counts can differ.</desc>
+<defs><marker id="topic-branch-to-evidence-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="506" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">STEPS 1-3</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">Walk one branch of the topic graph</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">Two GQL hops pick a subtopic. Its centroid finds the passages, then keep FY24.</text>
+<rect x="40" y="160" width="184" height="168" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="56" y="192" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="0.8">GRAPH NODE</text>
+<text x="56" y="224" font-size="18" font-weight="700" fill="#242424" text-anchor="start">TopicGraph</text>
+<text x="58" y="306" font-size="14" font-weight="400" fill="#424242" text-anchor="start">one per topic index</text>
+<line x1="228" y1="244.0" x2="268" y2="244.0" stroke="#424242" stroke-width="2" marker-end="url(#topic-branch-to-evidence-arrow)"/>
+<rect x="272" y="160" width="184" height="168" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="288" y="192" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="0.8">TOPIC</text>
+<text x="288" y="224" font-size="18" font-weight="700" fill="#242424" text-anchor="start">Intelligent Cloud</text>
+<text x="288" y="248" font-size="18" font-weight="700" fill="#242424" text-anchor="start">and Commercial</text>
+<text x="288" y="272" font-size="18" font-weight="700" fill="#242424" text-anchor="start">Shift</text>
+<text x="290" y="306" font-size="14" font-weight="400" fill="#424242" text-anchor="start">1 of 8 topics</text>
+<line x1="460" y1="244.0" x2="500" y2="244.0" stroke="#424242" stroke-width="2" marker-end="url(#topic-branch-to-evidence-arrow)"/>
+<rect x="504" y="160" width="184" height="168" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="520" y="192" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="0.8">SUBTOPIC</text>
+<text x="520" y="224" font-size="18" font-weight="700" fill="#242424" text-anchor="start">Hybrid Cloud</text>
+<text x="520" y="248" font-size="18" font-weight="700" fill="#242424" text-anchor="start">and Azure Margins</text>
+<text x="522" y="306" font-size="14" font-weight="400" fill="#424242" text-anchor="start">1 of 4 subtopics</text>
+<line x1="692" y1="244.0" x2="732" y2="244.0" stroke="#424242" stroke-width="2" marker-end="url(#topic-branch-to-evidence-arrow)"/>
+<rect x="736" y="160" width="184" height="168" rx="12" fill="#eaf6ea" stroke="#107c10" stroke-width="2"/>
+<text x="752" y="192" font-size="13" font-weight="700" fill="#107c10" text-anchor="start" letter-spacing="0.8">PASSAGES</text>
+<text x="752" y="224" font-size="18" font-weight="700" fill="#242424" text-anchor="start">105 nearest</text>
+<text x="752" y="248" font-size="18" font-weight="700" fill="#242424" text-anchor="start">2 from FY24</text>
+<text x="754" y="284" font-size="14" font-weight="400" fill="#424242" text-anchor="start">searched in</text>
+<text x="754" y="306" font-size="14" font-weight="600" fill="#107c10" text-anchor="start">Content index</text>
+<line x1="248.0" y1="262.0" x2="248.0" y2="374" stroke="#d1d1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="248.0" cy="244.0" r="15" fill="#0f6cbd"/>
+<text x="248.0" y="250.0" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="248.0" y="400" font-size="16" font-weight="700" fill="#242424" text-anchor="middle">Step 1: List the topics</text>
+<text x="248.0" y="424" font-size="14" font-weight="400" fill="#0f6cbd" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">HasRootTopic</text>
+<line x1="480.0" y1="262.0" x2="480.0" y2="374" stroke="#d1d1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="480.0" cy="244.0" r="15" fill="#0f6cbd"/>
+<text x="480.0" y="250.0" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="480.0" y="400" font-size="16" font-weight="700" fill="#242424" text-anchor="middle">Step 2: List its subtopics</text>
+<text x="480.0" y="424" font-size="14" font-weight="400" fill="#0f6cbd" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">HasSubTopic</text>
+<line x1="712.0" y1="262.0" x2="712.0" y2="374" stroke="#d1d1d1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="712.0" cy="244.0" r="15" fill="#0f6cbd"/>
+<text x="712.0" y="250.0" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="712.0" y="400" font-size="16" font-weight="700" fill="#242424" text-anchor="middle">Step 3: Find its passages</text>
+<text x="712.0" y="424" font-size="14" font-weight="400" fill="#0f6cbd" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">HasCentroidVector</text>
+<text x="712.0" y="446" font-size="14" font-weight="400" fill="#424242" text-anchor="middle">then vector search</text>
+<text x="40" y="488" font-size="13" font-weight="400" fill="#616161" text-anchor="start" font-style="italic">Example from one run. The chat deployment writes the titles, so yours can differ.</text>
+</g>
+</svg>

@@ -32,6 +32,7 @@ The sample uses the public [Microsoft earnings calls dataset](https://github.com
 | `setup_sample.py` | Downloads, chunks, and embeds the transcripts, builds and labels a topic hierarchy, and creates the indexes, knowledge source, and knowledge base. The notebook calls it; you can also run it directly. |
 | `requirements.txt` | Python package dependencies, including the `azure-search-documents` preview package. |
 | `sample.env` | Environment variable template for configuration. |
+| `diagrams/` | SVG figures that the notebook embeds. The Step 4 figures are illustrative and come from an earlier build of the topic graph. |
 
 ## What the setup creates
 

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="838" viewBox="0 0 960 838" role="img" aria-labelledby="step-3-topic-to-passages-title step-3-topic-to-passages-desc">
+<title id="step-3-topic-to-passages-title">From a topic back to its passages</title>
+<desc id="step-3-topic-to-passages-desc">The topic index stores, for topic:8: title Hybrid Cloud and Azure Margins, a description, level 1, proportion 0.107, and a HasCentroidVector edge to vector:8. It stores no passage list and no passage count. Step 3 maps a topic back to its passages in four moves; moves 1 and 2 read stored fields, moves 3 and 4 compute. 1, look up the subtopic with GQL: Hybrid Cloud and Azure Margins, topic:8, proportion 10.7 percent. 2, read its centroid vector, vector:8, from the HasCentroidVector edge&#x27;s object_vector field. 3, size the topic: 10.7 percent of 978 passages is 105. 4, search the content index with the centroid as the query vector: the 105 nearest passages, inside a dashed circle around the centroid, are the topic&#x27;s members; farther passages are not. Two of the 105 are from FY24: FY24Q1-011 and FY24Q1-017. Example values from one run; dot positions and counts are illustrative.</desc>
+<defs><marker id="step-3-topic-to-passages-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="838" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">STEP 3</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">From a topic back to its passages</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">A topic stores a centroid and a share. Its passages are the ones nearest the centroid.</text>
+<rect x="40" y="146" width="880" height="150" rx="12" fill="#ffffff" stroke="#5c2e91" stroke-width="2"/>
+<text x="58" y="176" font-size="13" font-weight="700" fill="#5c2e91" text-anchor="start" letter-spacing="0.8">WHAT THE TOPIC INDEX STORES FOR topic:8</text>
+<text x="58" y="202" font-size="13" font-weight="700" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">title</text>
+<text x="206" y="202" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&quot;Hybrid Cloud and Azure Margins&quot;</text>
+<text x="58" y="221" font-size="13" font-weight="700" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">description</text>
+<text x="206" y="221" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&quot;Discussion of Microsoft’s durable hybrid ...&quot;</text>
+<text x="58" y="240" font-size="13" font-weight="700" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">level</text>
+<text x="206" y="240" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">1  (0 = topic, 1 = subtopic)</text>
+<text x="58" y="259" font-size="13" font-weight="700" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">proportion</text>
+<text x="206" y="259" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.107  (share of all passages)</text>
+<text x="560" y="202" font-size="13" font-weight="700" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">HasCentroidVector</text>
+<rect x="712.0" y="192" width="8.0" height="11" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="720.0" y="192" width="8.0" height="11" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="728.0" y="192" width="8.0" height="11" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="736.0" y="192" width="8.0" height="11" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="744.0" y="192" width="8.0" height="11" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M712.0,189 h-3 v17 h3 M752.0,189 h3 v17 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<text x="762" y="202" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">vector:8</text>
+<rect x="560" y="222" width="340" height="58" rx="8" fill="#f5f5f5" stroke="#8a8a8a" stroke-dasharray="5 4"/>
+<text x="576" y="245" font-size="14" font-weight="700" fill="#242424" text-anchor="start">Not stored: passage list, passage count</text>
+<text x="576" y="266" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Moves 3 and 4 compute them</text>
+<rect x="40" y="330" width="264" height="140" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="58" y="360" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="0.8">1 · LOOK UP THE SUBTOPIC</text>
+<line x1="308" y1="400.0" x2="344" y2="400.0" stroke="#424242" stroke-width="2" marker-end="url(#step-3-topic-to-passages-arrow)"/>
+<rect x="176" y="319" width="116" height="22" rx="11" fill="#5c2e91"/>
+<text x="234" y="334" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">READS STORED</text>
+<rect x="348" y="330" width="264" height="140" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="366" y="360" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="0.8">2 · READ THE CENTROID</text>
+<line x1="616" y1="400.0" x2="652" y2="400.0" stroke="#424242" stroke-width="2" marker-end="url(#step-3-topic-to-passages-arrow)"/>
+<rect x="484" y="319" width="116" height="22" rx="11" fill="#5c2e91"/>
+<text x="542" y="334" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">READS STORED</text>
+<rect x="656" y="330" width="264" height="140" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="674" y="360" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="0.8">3 · SIZE THE TOPIC</text>
+<rect x="792" y="319" width="116" height="22" rx="11" fill="#616161"/>
+<text x="850" y="334" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">COMPUTED</text>
+<text x="58" y="392" font-size="15" font-weight="700" fill="#242424" text-anchor="start">Hybrid Cloud and Azure Margins</text>
+<text x="58" y="418" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">topic:8</text>
+<text x="58" y="448" font-size="16" font-weight="600" fill="#242424" text-anchor="start">proportion 0.107</text>
+<rect x="368.0" y="384" width="12.0" height="16" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="380.0" y="384" width="12.0" height="16" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="392.0" y="384" width="12.0" height="16" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="404.0" y="384" width="12.0" height="16" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="416.0" y="384" width="12.0" height="16" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M368.0,381 h-3 v22 h3 M428.0,381 h3 v22 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<text x="444" y="397" font-size="15" font-weight="700" fill="#8a5a00" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">vector:8</text>
+<text x="366" y="434" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">HasCentroidVector edge</text>
+<text x="366" y="454" font-size="14" font-weight="400" fill="#424242" text-anchor="start">its numbers sit in object_vector</text>
+<text x="674" y="402" font-size="24" font-weight="700" fill="#242424" text-anchor="start">0.107 × 978 = 105</text>
+<text x="674" y="434" font-size="14" font-weight="400" fill="#424242" text-anchor="start">share × passages in</text>
+<text x="674" y="454" font-size="14" font-weight="400" fill="#424242" text-anchor="start">the content index (live count)</text>
+<line x1="480" y1="474" x2="480" y2="506" stroke="#424242" stroke-width="2" marker-end="url(#step-3-topic-to-passages-arrow)"/>
+<rect x="40" y="510" width="880" height="270" rx="12" fill="#eaf6ea" stroke="#107c10" stroke-width="2"/>
+<text x="58" y="540" font-size="13" font-weight="700" fill="#107c10" text-anchor="start" letter-spacing="0.8">4 · FIND THE PASSAGES</text>
+<rect x="780" y="499" width="116" height="22" rx="11" fill="#616161"/>
+<text x="838" y="514" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">COMPUTED</text>
+<text x="58" y="566" font-size="16" font-weight="700" fill="#242424" text-anchor="start">Search the content index with the centroid as the query vector</text>
+<rect x="58" y="582" width="404" height="184" rx="10" fill="#ffffff" stroke="#c7c7c7"/>
+<circle cx="104.8" cy="647.9" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="434.5" cy="716.8" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="116.4" cy="633.9" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="110.0" cy="603.7" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="143.7" cy="712.6" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="121.2" cy="698.3" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="115.8" cy="662.2" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="152.0" cy="637.7" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="186.4" cy="737.3" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="151.2" cy="657.9" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="393.2" cy="698.0" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="109.7" cy="754.3" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="183.4" cy="605.9" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="105.9" cy="688.4" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="163.4" cy="691.4" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="432.6" cy="672.4" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="140.7" cy="619.0" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="413.6" cy="726.5" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="165.8" cy="624.7" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="350.0" cy="746.3" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="145.9" cy="747.9" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="86.5" cy="750.0" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="161.6" cy="708.1" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="168.6" cy="727.4" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="97.9" cy="631.0" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="78.2" cy="637.6" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="239.6" cy="603.8" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="208.2" cy="738.3" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="440.7" cy="700.4" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="80.0" cy="697.1" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="191.9" cy="755.9" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="349.1" cy="708.0" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="370.3" cy="742.2" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="445.5" cy="736.5" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<circle cx="260" cy="678" r="62" fill="none" stroke="#107c10" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="227.2" cy="665.1" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="212.9" cy="688.3" r="5.5" fill="#107c10" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="270.8" cy="638.9" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="253.3" cy="697.3" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="267.4" cy="659.2" r="5.5" fill="#107c10" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="300.9" cy="689.0" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="308.4" cy="667.1" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="283.6" cy="680.2" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="244.0" cy="681.7" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="236.3" cy="649.2" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="253.8" cy="712.8" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="247.9" cy="633.4" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="224.1" cy="703.9" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="288.1" cy="637.9" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="246.8" cy="664.1" r="5.5" fill="#9fd89f" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M260,669 l9,9 l-9,9 l-9,-9 z" fill="#E69F00" stroke="#8a5a00" stroke-width="1.5"/>
+<text x="330" y="622" font-size="14" font-weight="700" fill="#107c10" text-anchor="start">105 nearest</text>
+<text x="330" y="640" font-size="14" font-weight="400" fill="#424242" text-anchor="start">= topic members</text>
+<path d="M498,602 l7,7 l-7,7 l-7,-7 z" fill="#E69F00" stroke="#8a5a00" stroke-width="1.5"/>
+<text x="514" y="614" font-size="15" font-weight="400" fill="#242424" text-anchor="start">centroid of topic:8</text>
+<circle cx="498" cy="639" r="5.5" fill="#107c10"/>
+<text x="514" y="644" font-size="15" font-weight="400" fill="#242424" text-anchor="start">member from FY24 (kept)</text>
+<circle cx="498" cy="669" r="5.5" fill="#9fd89f"/>
+<text x="514" y="674" font-size="15" font-weight="400" fill="#242424" text-anchor="start">member from another year</text>
+<circle cx="498" cy="699" r="4.5" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="514" y="704" font-size="15" font-weight="400" fill="#242424" text-anchor="start">other passages, farther away</text>
+<text x="490" y="742" font-size="15" font-weight="700" fill="#107c10" text-anchor="start">2 from FY24:</text>
+<text x="592" y="742" font-size="13" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">FY24Q1-011, FY24Q1-017</text>
+<text x="40" y="820" font-size="13" font-weight="400" fill="#616161" text-anchor="start" font-style="italic">Example values from one run; your topic IDs, titles, and counts can differ. Dot positions and counts are illustrative.</text>
+</g>
+</svg>

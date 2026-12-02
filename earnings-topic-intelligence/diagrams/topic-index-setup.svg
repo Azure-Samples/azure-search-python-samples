@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" role="img" aria-labelledby="topic-index-setup-title topic-index-setup-desc">
+<title id="topic-index-setup-title">One topic index, one set of passages</title>
+<desc id="topic-index-setup-desc">Index setup: one topic index, one set of passages. The topic index, &lt;prefix&gt;-topics, built by setup_sample.py, holds 8 topics, 17 subtopics, and 19 centroids, one per leaf topic. Steps 1-3 browse it with GQL over the HasRootTopic, HasSubTopic, and HasCentroidVector edges. Step 4 uses it through the topic profile earnings-topics on contentVector to spread vector search across topics. Both lead to the content index, &lt;prefix&gt;-passages, by finding the passages nearest each centroid: 978 passages from 49 Microsoft earnings calls, FY14 Q4 to FY26 Q4. Counts are from one run of the setup.</desc>
+<defs><marker id="topic-index-setup-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="628" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">INDEX SETUP</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">One topic index, one set of passages</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">Topics and subtopics sit in the Topic Index. Their centroids lead to passages.</text>
+<rect x="40" y="150" width="880" height="270" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="64" y="186" font-size="22" font-weight="700" fill="#242424" text-anchor="start">Topic Index</text>
+<text x="64" y="210" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-topics · built by setup_sample.py</text>
+<line x1="96" y1="262" x2="70" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
+<line x1="96" y1="262" x2="122" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
+<line x1="200" y1="262" x2="174" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
+<line x1="200" y1="262" x2="226" y2="326" stroke="#0f6cbd" stroke-width="1.6"/>
+<line x1="284" y1="262" x2="284" y2="281" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="266.0" y="284" width="7.2" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="273.2" y="284" width="7.2" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="280.4" y="284" width="7.2" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="287.6" y="284" width="7.2" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="294.8" y="284" width="7.2" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M266.0,281 h-3 v16 h3 M302.0,281 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="356" y1="262" x2="356" y2="281" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="338.0" y="284" width="7.2" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="345.2" y="284" width="7.2" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="352.4" y="284" width="7.2" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="359.6" y="284" width="7.2" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="366.8" y="284" width="7.2" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M338.0,281 h-3 v16 h3 M374.0,281 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="70" y1="326" x2="70" y2="345" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="52.0" y="348" width="7.2" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="59.2" y="348" width="7.2" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="66.4" y="348" width="7.2" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="73.6" y="348" width="7.2" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="80.8" y="348" width="7.2" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M52.0,345 h-3 v16 h3 M88.0,345 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="122" y1="326" x2="122" y2="345" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="104.0" y="348" width="7.2" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="111.2" y="348" width="7.2" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="118.4" y="348" width="7.2" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="125.6" y="348" width="7.2" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="132.8" y="348" width="7.2" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M104.0,345 h-3 v16 h3 M140.0,345 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="174" y1="326" x2="174" y2="345" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="156.0" y="348" width="7.2" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="163.2" y="348" width="7.2" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="170.4" y="348" width="7.2" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="177.6" y="348" width="7.2" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="184.8" y="348" width="7.2" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M156.0,345 h-3 v16 h3 M192.0,345 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="226" y1="326" x2="226" y2="345" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="208.0" y="348" width="7.2" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="215.2" y="348" width="7.2" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="222.4" y="348" width="7.2" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="229.6" y="348" width="7.2" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="236.8" y="348" width="7.2" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M208.0,345 h-3 v16 h3 M244.0,345 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<circle cx="96" cy="262" r="11" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="200" cy="262" r="11" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="284" cy="262" r="11" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="356" cy="262" r="11" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="70" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="122" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="174" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<circle cx="226" cy="326" r="8" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<text x="400" y="268" font-size="17" font-weight="600" fill="#242424" text-anchor="start">8 topics</text>
+<text x="400" y="332" font-size="17" font-weight="600" fill="#242424" text-anchor="start">17 subtopics</text>
+<rect x="405.0" y="381" width="6.0" height="10" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="411.0" y="381" width="6.0" height="10" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="417.0" y="381" width="6.0" height="10" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="423.0" y="381" width="6.0" height="10" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="429.0" y="381" width="6.0" height="10" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M405.0,378 h-3 v16 h3 M435.0,378 h3 v16 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<text x="446" y="392" font-size="17" font-weight="600" fill="#8a5a00" text-anchor="start">19 centroids</text>
+<text x="400" y="412" font-size="14" font-weight="400" fill="#424242" text-anchor="start">vectors, one per leaf topic</text>
+<rect x="560" y="236" width="336" height="76" rx="10" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.5"/>
+<text x="578" y="267" font-size="16" font-weight="700" fill="#242424" text-anchor="start">Steps 1-3 · Browse with GQL</text>
+<text x="578" y="292" font-size="12" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">HasRootTopic, HasSubTopic, HasCentroidVector</text>
+<rect x="560" y="324" width="336" height="76" rx="10" fill="#ffffff" stroke="#0f6cbd" stroke-width="1.5"/>
+<text x="578" y="355" font-size="16" font-weight="700" fill="#242424" text-anchor="start">Step 4 · Spread vector search across topics</text>
+<text x="578" y="380" font-size="12" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">topic profile earnings-topics on contentVector</text>
+<line x1="480" y1="420" x2="480" y2="474" stroke="#424242" stroke-width="2" marker-end="url(#topic-index-setup-arrow)"/>
+<text x="494" y="452" font-size="15" font-weight="400" fill="#424242" text-anchor="start">passages nearest each centroid</text>
+<rect x="40" y="478" width="880" height="92" rx="12" fill="#eaf6ea" stroke="#107c10" stroke-width="2"/>
+<text x="64" y="516" font-size="22" font-weight="700" fill="#242424" text-anchor="start">Content index</text>
+<text x="64" y="542" font-size="14" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-passages</text>
+<text x="896" y="516" font-size="22" font-weight="700" fill="#107c10" text-anchor="end">978 passages</text>
+<text x="896" y="542" font-size="15" font-weight="400" fill="#424242" text-anchor="end">49 Microsoft earnings calls, FY14 Q4 to FY26 Q4</text>
+<text x="40" y="610" font-size="13" font-weight="400" fill="#616161" text-anchor="start" font-style="italic">Counts from one run of setup_sample.py.</text>
+</g>
+</svg>
