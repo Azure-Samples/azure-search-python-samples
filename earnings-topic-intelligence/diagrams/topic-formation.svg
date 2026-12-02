@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="684" viewBox="0 0 960 684" role="img" aria-labelledby="topic-formation-title topic-formation-desc">
+<title id="topic-formation-title">Topics come from clustering passage embeddings</title>
+<desc id="topic-formation-desc">Topics are formed in two steps. Step 1, cluster similar passages: each passage is linked to its most similar passages by embedding. Strongly linked passages group into a broad cluster, which splits into tighter clusters A and B; cluster C stands alone. Step 2, turn clusters into topics: each level of clusters becomes a level of topics. The broad cluster becomes a level 0 broad topic with level 1 subtopics A and B, and cluster C becomes level 0 topic C with no subtopics. An LLM names and describes each topic. Each leaf topic, subtopic A, subtopic B, and topic C, stores a centroid: the embedding at the center of its passages. In this notebook, built ahead of time: 841 passages in Source Passages, and in the Topic Index 11 level 0 topics, 14 level 1 subtopics, and 23 centroids, one per leaf topic. Built by the Foundry IQ plugin&#x27;s topic-graph-build skill; a chat model names and describes each topic.</desc>
+<defs><marker id="topic-formation-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="684" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">HOW TOPICS ARE FORMED</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">Topics come from clustering passage embeddings</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">Similar passages group into clusters, and each level of clusters becomes a level of topics.</text>
+<circle cx="56" cy="166" r="16" fill="#00777a"/>
+<text x="56" y="172" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="84" y="173" font-size="20" font-weight="700" fill="#242424" text-anchor="start">Cluster similar passages</text>
+<rect x="40" y="198" width="300" height="230" rx="12" fill="none" stroke="#00777a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="54" y="220" font-size="14" font-weight="700" fill="#00777a" text-anchor="start">broad cluster</text>
+<rect x="54" y="232" width="130" height="182" rx="10" fill="none" stroke="#00777a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="66" y="254" font-size="13" font-weight="700" fill="#00777a" text-anchor="start">cluster A</text>
+<rect x="196" y="232" width="130" height="182" rx="10" fill="none" stroke="#00777a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="208" y="254" font-size="13" font-weight="700" fill="#00777a" text-anchor="start">cluster B</text>
+<rect x="356" y="232" width="112" height="182" rx="10" fill="none" stroke="#00777a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="368" y="254" font-size="13" font-weight="700" fill="#00777a" text-anchor="start">cluster C</text>
+<line x1="80" y1="294" x2="150" y2="284" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="80" y1="294" x2="88" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="80" y1="294" x2="154" y2="374" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="150" y1="284" x2="88" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="150" y1="284" x2="154" y2="374" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="88" y1="382" x2="154" y2="374" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="222" y1="294" x2="292" y2="284" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="222" y1="294" x2="230" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="222" y1="294" x2="296" y2="374" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="292" y1="284" x2="230" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="292" y1="284" x2="296" y2="374" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="230" y1="382" x2="296" y2="374" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="390" y1="298" x2="440" y2="324" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="390" y1="298" x2="400" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="440" y1="324" x2="400" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="150" y1="284" x2="222" y2="294" stroke="#a8b3ba" stroke-width="1.6"/>
+<line x1="154" y1="374" x2="230" y2="382" stroke="#a8b3ba" stroke-width="1.6"/>
+<circle cx="80" cy="294" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="150" cy="284" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="88" cy="382" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="154" cy="374" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="222" cy="294" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="292" cy="284" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="230" cy="382" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="296" cy="374" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="390" cy="298" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="440" cy="324" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="400" cy="382" r="12" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<circle cx="52" cy="456" r="9" fill="#f5f5f5" stroke="#7a868d" stroke-width="2"/>
+<text x="68" y="461" font-size="14" font-weight="400" fill="#424242" text-anchor="start">passage</text>
+<line x1="130" y1="456" x2="160" y2="456" stroke="#a8b3ba" stroke-width="1.6"/>
+<text x="168" y="461" font-size="14" font-weight="400" fill="#424242" text-anchor="start">similar embeddings</text>
+<circle cx="516" cy="166" r="16" fill="#00777a"/>
+<text x="516" y="172" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="544" y="173" font-size="20" font-weight="700" fill="#242424" text-anchor="start">Turn clusters into topics</text>
+<rect x="510" y="212" width="220" height="76" rx="10" fill="#e6f4f4" stroke="#00777a" stroke-width="2"/>
+<rect x="582.0" y="200" width="76" height="24" rx="12" fill="#00777a"/>
+<text x="620.0" y="217" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Level 0</text>
+<text x="620.0" y="248.0" font-size="17" font-weight="700" fill="#242424" text-anchor="middle">Broad topic</text>
+<text x="620.0" y="270.0" font-size="13" font-weight="400" fill="#424242" text-anchor="middle">from broad cluster</text>
+<rect x="756" y="212" width="164" height="76" rx="10" fill="#e6f4f4" stroke="#00777a" stroke-width="2"/>
+<rect x="800.0" y="200" width="76" height="24" rx="12" fill="#00777a"/>
+<text x="838.0" y="217" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Level 0</text>
+<text x="838.0" y="248.0" font-size="17" font-weight="700" fill="#242424" text-anchor="middle">Topic C</text>
+<text x="838.0" y="270.0" font-size="13" font-weight="400" fill="#424242" text-anchor="middle">no subtopics</text>
+<rect x="500" y="334" width="112" height="62" rx="10" fill="#e6f4f4" stroke="#00777a" stroke-width="2"/>
+<rect x="518.0" y="322" width="76" height="24" rx="12" fill="#00777a"/>
+<text x="556.0" y="339" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Level 1</text>
+<text x="556.0" y="369.0" font-size="17" font-weight="700" fill="#242424" text-anchor="middle">Subtopic A</text>
+<rect x="628" y="334" width="112" height="62" rx="10" fill="#e6f4f4" stroke="#00777a" stroke-width="2"/>
+<rect x="646.0" y="322" width="76" height="24" rx="12" fill="#00777a"/>
+<text x="684.0" y="339" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Level 1</text>
+<text x="684.0" y="369.0" font-size="17" font-weight="700" fill="#242424" text-anchor="middle">Subtopic B</text>
+<line x1="620" y1="288" x2="560" y2="320" stroke="#424242" stroke-width="2" marker-end="url(#topic-formation-arrow)"/>
+<line x1="620" y1="288" x2="680" y2="320" stroke="#424242" stroke-width="2" marker-end="url(#topic-formation-arrow)"/>
+<line x1="556" y1="396" x2="556" y2="413" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="533.0" y="416" width="9.2" height="13" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="542.2" y="416" width="9.2" height="13" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="551.4" y="416" width="9.2" height="13" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="560.6" y="416" width="9.2" height="13" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="569.8" y="416" width="9.2" height="13" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M533.0,413 h-3 v19 h3 M579.0,413 h3 v19 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="684" y1="396" x2="684" y2="413" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="661.0" y="416" width="9.2" height="13" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="670.2" y="416" width="9.2" height="13" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="679.4" y="416" width="9.2" height="13" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="688.6" y="416" width="9.2" height="13" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="697.8" y="416" width="9.2" height="13" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M661.0,413 h-3 v19 h3 M707.0,413 h3 v19 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<line x1="838" y1="288" x2="838" y2="305" stroke="#a86e00" stroke-width="1.6" stroke-dasharray="2 3"/><rect x="815.0" y="308" width="9.2" height="13" fill="#f6c66b" stroke="#ffffff" stroke-width="0.8"/><rect x="824.2" y="308" width="9.2" height="13" fill="#E69F00" stroke="#ffffff" stroke-width="0.8"/><rect x="833.4" y="308" width="9.2" height="13" fill="#a86e00" stroke="#ffffff" stroke-width="0.8"/><rect x="842.6" y="308" width="9.2" height="13" fill="#f0b23c" stroke="#ffffff" stroke-width="0.8"/><rect x="851.8" y="308" width="9.2" height="13" fill="#c98500" stroke="#ffffff" stroke-width="0.8"/><path d="M815.0,305 h-3 v19 h3 M861.0,305 h3 v19 h-3" fill="none" stroke="#5c3d00" stroke-width="1.5"/>
+<text x="838" y="342" font-size="14" font-weight="700" fill="#8a5a00" text-anchor="middle">centroid vector</text>
+<text x="500" y="450" font-size="14" font-weight="400" fill="#424242" text-anchor="start">An LLM names and describes each topic.</text>
+<text x="500" y="470" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Leaf topics store a centroid: the embedding</text>
+<text x="500" y="490" font-size="14" font-weight="400" fill="#424242" text-anchor="start">at the center of their passages.</text>
+<line x1="40" y1="512" x2="920" y2="512" stroke="#d1d1d1"/>
+<text x="40" y="538" font-size="14" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">IN THIS NOTEBOOK · BUILT AHEAD OF TIME</text>
+<rect x="40" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="56" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">841</text>
+<text x="123" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">passages</text>
+<text x="56" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Source Passages</text>
+<rect x="265" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="281" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">11</text>
+<text x="329" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">topics</text>
+<text x="281" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Topic Index, level 0</text>
+<rect x="490" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="506" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">14</text>
+<text x="554" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">subtopics</text>
+<text x="506" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">Topic Index, level 1</text>
+<rect x="715" y="554" width="205" height="78" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="731" y="592" font-size="30" font-weight="700" fill="#00777a" text-anchor="start">23</text>
+<text x="779" y="590" font-size="16" font-weight="400" fill="#242424" text-anchor="start">centroids</text>
+<text x="731" y="616" font-size="13" font-weight="400" fill="#424242" text-anchor="start">one per leaf topic</text>
+<text x="40" y="662" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Built by the Foundry IQ plugin&#x27;s topic-graph-build skill; a chat model names and describes each topic.</text>
+</g>
+</svg>

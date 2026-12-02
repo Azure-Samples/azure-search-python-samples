@@ -1,0 +1,6 @@
+azure-search-documents==12.2.0b1
+azure-identity
+openai
+python-dotenv
+tiktoken
+ipykernel

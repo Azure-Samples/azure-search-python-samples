@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="step-4g-kb-answers-title step-4g-kb-answers-desc">
+<title id="step-4g-kb-answers-title">Same question, different evidence, different answers</title>
+<desc id="step-4g-kb-answers-desc">One broad question is sent as the same fixed intent with minimal reasoning to one knowledge base, four times. Each request overrides the knowledge source&#x27;s topicGraph with a different setting; the same chat deployment writes each answer. Each column shows the nearest topics of the passages the answer cites. No topics: topics 10, 11, 14, and 18. Topic default, diversity factor 0.2: topics 10, 11, 12, 14, and 18. Diversity 0.8: topics 9, 10, 11, 14, and 18. Balanced: topics 10, 11, 12, and 18. One sample run; answers vary between runs.</desc>
+<defs><marker id="step-4g-kb-answers-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="640" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">STEP 4G · ANSWERS FROM A TOPIC-AWARE KNOWLEDGE BASE</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">Same question, different evidence, different answers</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">Same question, model, hybrid query and reranker. Only the request&#x27;s topicGraph override differs.</text>
+<rect x="230" y="144" width="500" height="78" rx="12" fill="#ffffff" stroke="#616161" stroke-width="2"/>
+<text x="480" y="175" font-size="20" font-weight="700" fill="#242424" text-anchor="middle">One broad question as a fixed intent</text>
+<text x="480" y="202" font-size="15" font-weight="400" fill="#424242" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">intents=[search: broad_question] · reasoning: minimal</text>
+<line x1="395.625" y1="224" x2="142.5" y2="262" stroke="#424242" stroke-width="2" marker-end="url(#step-4g-kb-answers-arrow)"/>
+<rect x="40" y="268" width="205" height="320" rx="12" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<rect x="40" y="268" width="205" height="8" rx="4" fill="#0f6cbd"/>
+<text x="56" y="308" font-size="20" font-weight="700" fill="#242424" text-anchor="start">No topics</text>
+<text x="56" y="330" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-kb</text>
+<rect x="52" y="344" width="181" height="62" rx="8" fill="#eaf2fb"/>
+<text x="62" y="364" font-size="12" font-weight="700" fill="#0f6cbd" text-anchor="start">request topicGraph</text>
+<text x="62" y="383" font-size="12" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">{&quot;kind&quot;:&quot;none&quot;}</text>
+<text x="56" y="434" font-size="14" font-weight="700" fill="#424242" text-anchor="start">Cited passages&#x27; topics</text>
+<rect x="56" y="447.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="79.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="116" y="447.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="139.0" y="468" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<rect x="176" y="447.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="199.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">14</text>
+<rect x="56" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="79.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">18</text>
+<text x="56" y="558" font-size="15" font-weight="400" fill="#424242" text-anchor="start">4 topics cited</text>
+<line x1="451.875" y1="224" x2="367.5" y2="262" stroke="#424242" stroke-width="2" marker-end="url(#step-4g-kb-answers-arrow)"/>
+<rect x="265" y="268" width="205" height="320" rx="12" fill="#ffffff" stroke="#00777a" stroke-width="2"/>
+<rect x="265" y="268" width="205" height="8" rx="4" fill="#00777a"/>
+<text x="281" y="308" font-size="20" font-weight="700" fill="#242424" text-anchor="start">Topic default</text>
+<text x="281" y="330" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-kb</text>
+<rect x="277" y="344" width="181" height="62" rx="8" fill="#e6f4f4"/>
+<text x="287" y="364" font-size="12" font-weight="700" fill="#00777a" text-anchor="start">request topicGraph</text>
+<text x="287" y="383" font-size="12" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">{&quot;kind&quot;:&quot;diverse&quot;}</text>
+<text x="287" y="400" font-size="12" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">factor 0.2</text>
+<text x="281" y="434" font-size="14" font-weight="700" fill="#424242" text-anchor="start">Cited passages&#x27; topics</text>
+<rect x="281" y="447.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="304.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="341" y="447.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="364.0" y="468" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<rect x="401" y="447.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="424.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">12</text>
+<rect x="281" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="304.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">14</text>
+<rect x="341" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="364.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">18</text>
+<text x="281" y="558" font-size="15" font-weight="400" fill="#424242" text-anchor="start">5 topics cited</text>
+<line x1="508.125" y1="224" x2="592.5" y2="262" stroke="#424242" stroke-width="2" marker-end="url(#step-4g-kb-answers-arrow)"/>
+<rect x="490" y="268" width="205" height="320" rx="12" fill="#ffffff" stroke="#8a3707" stroke-width="2"/>
+<rect x="490" y="268" width="205" height="8" rx="4" fill="#8a3707"/>
+<text x="506" y="308" font-size="20" font-weight="700" fill="#242424" text-anchor="start">Diversity 0.8</text>
+<text x="506" y="330" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-kb</text>
+<rect x="502" y="344" width="181" height="62" rx="8" fill="#fdf3ec"/>
+<text x="512" y="364" font-size="12" font-weight="700" fill="#8a3707" text-anchor="start">request topicGraph</text>
+<text x="512" y="383" font-size="12" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">{&quot;kind&quot;:&quot;diverse&quot;,</text>
+<text x="512" y="400" font-size="12" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace"> &quot;diversityFactor&quot;:0.8}</text>
+<text x="506" y="434" font-size="14" font-weight="700" fill="#424242" text-anchor="start">Cited passages&#x27; topics</text>
+<rect x="506" y="447.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="529.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">9</text>
+<rect x="566" y="447.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="589.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="626" y="447.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="649.0" y="468" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<rect x="506" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="529.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">14</text>
+<rect x="566" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="589.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">18</text>
+<text x="506" y="558" font-size="15" font-weight="400" fill="#424242" text-anchor="start">5 topics cited</text>
+<line x1="564.375" y1="224" x2="817.5" y2="262" stroke="#424242" stroke-width="2" marker-end="url(#step-4g-kb-answers-arrow)"/>
+<rect x="715" y="268" width="205" height="320" rx="12" fill="#ffffff" stroke="#5c2e91" stroke-width="2"/>
+<rect x="715" y="268" width="205" height="8" rx="4" fill="#5c2e91"/>
+<text x="731" y="308" font-size="20" font-weight="700" fill="#242424" text-anchor="start">Balanced</text>
+<text x="731" y="330" font-size="13" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">&lt;prefix&gt;-kb</text>
+<rect x="727" y="344" width="181" height="62" rx="8" fill="#f1ebf8"/>
+<text x="737" y="364" font-size="12" font-weight="700" fill="#5c2e91" text-anchor="start">request topicGraph</text>
+<text x="737" y="383" font-size="12" font-weight="400" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">{&quot;kind&quot;:&quot;balanced&quot;}</text>
+<text x="731" y="434" font-size="14" font-weight="700" fill="#424242" text-anchor="start">Cited passages&#x27; topics</text>
+<rect x="731" y="447.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="754.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="791" y="447.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="814.0" y="468" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<rect x="851" y="447.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="874.0" y="468" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">12</text>
+<rect x="731" y="485.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="754.0" y="506" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">18</text>
+<text x="731" y="558" font-size="15" font-weight="400" fill="#424242" text-anchor="start">4 topics cited</text>
+<text x="40" y="618" font-size="14" font-weight="400" fill="#424242" text-anchor="start">One sample run; answers vary between runs. Each chip is the nearest topic of a passage the answer cites.</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="806" viewBox="0 0 960 806" role="img" aria-labelledby="step-4a-topics-take-turns-title step-4a-topics-take-turns-desc">
+<title id="step-4a-topics-take-turns-title">Topic diversity changes which passages get a turn</title>
+<desc id="step-4a-topics-take-turns-desc">One query vector with k_nearest_neighbors=50 feeds two candidate lists, shown before semantic reranking. Each candidate is labeled with its nearest topic centroid. With no topics, the first six candidates are ranked by similarity score and all come from topic 10, with scores 0.722 to 0.712. With topic diversity, topics take turns: 10, 11, 14, 17, 6, 12, with scores 0.722 to 0.674. Each passage keeps its own similarity score. diversity_factor, from 0 to 1, sets how far below the leading topic another topic&#x27;s best passage can score and still get a turn. The semantic reranker then picks the top 8 from each pool of 50. Values were measured from one run of this sample.</desc>
+<defs><marker id="step-4a-topics-take-turns-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="806" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#0f6cbd" text-anchor="start" letter-spacing="1">STEP 4A · HOW TOPICS PICK CANDIDATES</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">Topic diversity changes which passages get a turn</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">The first six vector candidates for the broad question, before semantic reranking</text>
+<rect x="300" y="146" width="360" height="74" rx="12" fill="#ffffff" stroke="#616161" stroke-width="2"/>
+<text x="480" y="177" font-size="20" font-weight="700" fill="#242424" text-anchor="middle">Same query vector</text>
+<text x="480" y="203" font-size="15" font-weight="400" fill="#424242" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">k_nearest_neighbors=50</text>
+<line x1="400" y1="222" x2="250" y2="252" stroke="#424242" stroke-width="2" marker-end="url(#step-4a-topics-take-turns-arrow)"/>
+<line x1="560" y1="222" x2="710" y2="252" stroke="#424242" stroke-width="2" marker-end="url(#step-4a-topics-take-turns-arrow)"/>
+<rect x="40" y="256" width="430" height="440" rx="12" fill="#ffffff" stroke="#0f6cbd" stroke-width="2"/>
+<text x="62" y="292" font-size="21" font-weight="700" fill="#242424" text-anchor="start">No topics</text>
+<text x="62" y="318" font-size="15" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">NoneVectorQueryTopicGraph()</text>
+<text x="74" y="366" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">1</text>
+<rect x="98" y="345.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="121.0" y="366" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="162" y="353" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="162" y="353" width="183.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="448" y="366" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.722</text>
+<text x="74" y="416" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">2</text>
+<rect x="98" y="395.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="121.0" y="416" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="162" y="403" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="162" y="403" width="177.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="448" y="416" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.718</text>
+<text x="74" y="466" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">3</text>
+<rect x="98" y="445.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="121.0" y="466" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="162" y="453" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="162" y="453" width="175.5" height="14" rx="7" fill="#8a8a8a"/>
+<text x="448" y="466" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.717</text>
+<text x="74" y="516" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">4</text>
+<rect x="98" y="495.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="121.0" y="516" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="162" y="503" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="162" y="503" width="174.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="448" y="516" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.716</text>
+<text x="74" y="566" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">5</text>
+<rect x="98" y="545.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="121.0" y="566" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="162" y="553" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="162" y="553" width="168.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="448" y="566" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.712</text>
+<text x="74" y="616" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">6</text>
+<rect x="98" y="595.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="121.0" y="616" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="162" y="603" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="162" y="603" width="168.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="448" y="616" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.712</text>
+<text x="62" y="676" font-size="16" font-weight="700" fill="#0f6cbd" text-anchor="start">Closest first: one topic fills the list</text>
+<rect x="490" y="256" width="430" height="440" rx="12" fill="#ffffff" stroke="#00777a" stroke-width="2"/>
+<text x="512" y="292" font-size="21" font-weight="700" fill="#242424" text-anchor="start">Topic diversity</text>
+<text x="512" y="318" font-size="15" font-weight="400" fill="#424242" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">DiverseVectorQueryTopicGraph()</text>
+<text x="524" y="366" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">1</text>
+<rect x="548" y="345.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="571.0" y="366" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<rect x="612" y="353" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="612" y="353" width="183.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="898" y="366" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.722</text>
+<text x="524" y="416" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">2</text>
+<rect x="548" y="395.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="571.0" y="416" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<rect x="612" y="403" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="612" y="403" width="132.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="898" y="416" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.688</text>
+<text x="524" y="466" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">3</text>
+<rect x="548" y="445.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="571.0" y="466" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">14</text>
+<rect x="612" y="453" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="612" y="453" width="127.5" height="14" rx="7" fill="#8a8a8a"/>
+<text x="898" y="466" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.685</text>
+<text x="524" y="516" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">4</text>
+<rect x="548" y="495.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="571.0" y="516" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">17</text>
+<rect x="612" y="503" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="612" y="503" width="115.5" height="14" rx="7" fill="#8a8a8a"/>
+<text x="898" y="516" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.677</text>
+<text x="524" y="566" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">5</text>
+<rect x="548" y="545.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="571.0" y="566" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">6</text>
+<rect x="612" y="553" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="612" y="553" width="112.5" height="14" rx="7" fill="#8a8a8a"/>
+<text x="898" y="566" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.675</text>
+<text x="524" y="616" font-size="18" font-weight="700" fill="#242424" text-anchor="middle">6</text>
+<rect x="548" y="595.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="571.0" y="616" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">12</text>
+<rect x="612" y="603" width="210" height="14" rx="7" fill="#f0f0f0"/>
+<rect x="612" y="603" width="111.0" height="14" rx="7" fill="#8a8a8a"/>
+<text x="898" y="616" font-size="16" font-weight="400" fill="#242424" text-anchor="end" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.674</text>
+<text x="512" y="676" font-size="16" font-weight="700" fill="#00777a" text-anchor="start">Topics take turns: six topics in six picks</text>
+<text x="40" y="734" font-size="15" font-weight="400" fill="#424242" text-anchor="start">Each chip is the passage&#x27;s nearest topic centroid. Scores are similarity to the query, unchanged by diversity.</text>
+<text x="40" y="758" font-size="15" font-weight="400" fill="#424242" text-anchor="start">diversity_factor (0 to 1) sets how far below the leading topic another topic&#x27;s best passage can score and still get a turn.</text>
+<text x="40" y="782" font-size="15" font-weight="400" fill="#424242" text-anchor="start">The semantic reranker then picks the top 8 from each pool of 50, so a broader pool can return broader evidence.</text>
+</g>
+</svg>

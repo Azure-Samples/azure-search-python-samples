@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="966" viewBox="0 0 960 966" role="img" aria-labelledby="step-4e-balanced-rounds-title step-4e-balanced-rounds-desc">
+<title id="step-4e-balanced-rounds-title">Balanced mixes topic turns with the closest matches</title>
+<desc id="step-4e-balanced-rounds-desc">Balanced builds its 50 candidates from two lists, shown before semantic reranking. List A takes one passage per topic, topics taking turns, in Step 4c order: topics 10, 11, 14, 17, 6, 12, 16, and 8. List B is the passages closest to the question, in Step 4b order; its first passage is the same as A1, so it is skipped, and B2 and B3, both from topic 10, are used. The balanced pool takes four picks from List A and one from List B in every five: 10, 11, 10, 14, 17, then 6, 12, 10, 16, 8. The List B picks score 0.718 and 0.717, higher than the List A picks around them. How it balances: 4 of every 5 picks go to breadth, with topics taking turns, each sending its closest passage, and only topics whose best passage scores near the best match get a turn, at factor 0.2. 1 of every 5 picks goes to relevance: the closest passage not yet picked, whatever its topic, so the strongest matches are never crowded out. Over all 50 slots, topic 10 keeps 11 candidates instead of 7, and the pool still covers the same 12 topics as Step 4c. Balanced always uses diversity factor 0.2. Measured from one run of this sample.</desc>
+<defs><marker id="step-4e-balanced-rounds-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#424242"/></marker></defs>
+<rect width="960" height="966" fill="#fafafa"/>
+<g font-family="'Segoe UI', 'Segoe UI Variable', Arial, sans-serif">
+<text x="40" y="52" font-size="15" font-weight="700" fill="#5c2e91" text-anchor="start" letter-spacing="1">STEP 4E · HOW BALANCED PICKS CANDIDATES</text>
+<text x="40" y="88" font-size="28" font-weight="700" fill="#242424" text-anchor="start">Balanced mixes topic turns with the closest matches</text>
+<text x="40" y="120" font-size="17" font-weight="400" fill="#424242" text-anchor="start">How the first 10 of the 50 candidates are picked, before reranking</text>
+<rect x="40" y="146" width="880" height="120" rx="12" fill="#e6f4f4" stroke="#00777a" stroke-width="2"/>
+<text x="60" y="176" font-size="19" font-weight="700" fill="#00777a" text-anchor="start">List A · one passage per topic, topics taking turns</text>
+<text x="900" y="176" font-size="15" font-weight="400" fill="#424242" text-anchor="end">Step 4c order</text>
+<rect x="40" y="534" width="880" height="120" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="60" y="638" font-size="19" font-weight="700" fill="#0f6cbd" text-anchor="start">List B · the passages closest to the question</text>
+<text x="900" y="638" font-size="15" font-weight="400" fill="#424242" text-anchor="end">Step 4b order</text>
+<text x="150" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A1</text>
+<rect x="127" y="219.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="150.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<line x1="150" y1="251" x2="150" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M144,288 L156,288 L150,299 z" fill="#00777a"/>
+<text x="220" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A2</text>
+<rect x="197" y="219.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="220.0" y="240" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<line x1="220" y1="251" x2="220" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M214,288 L226,288 L220,299 z" fill="#00777a"/>
+<rect x="267" y="561.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="290.0" y="582" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="290" y="612" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="middle">B2</text>
+<line x1="290" y1="559" x2="290" y2="512" stroke="#0f6cbd" stroke-width="2"/>
+<path d="M284,512 L296,512 L290,501 z" fill="#0f6cbd"/>
+<text x="360" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A3</text>
+<rect x="337" y="219.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="360.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">14</text>
+<line x1="360" y1="251" x2="360" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M354,288 L366,288 L360,299 z" fill="#00777a"/>
+<text x="430" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A4</text>
+<rect x="407" y="219.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="430.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">17</text>
+<line x1="430" y1="251" x2="430" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M424,288 L436,288 L430,299 z" fill="#00777a"/>
+<text x="540" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A5</text>
+<rect x="517" y="219.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="540.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">6</text>
+<line x1="540" y1="251" x2="540" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M534,288 L546,288 L540,299 z" fill="#00777a"/>
+<text x="610" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A6</text>
+<rect x="587" y="219.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="610.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">12</text>
+<line x1="610" y1="251" x2="610" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M604,288 L616,288 L610,299 z" fill="#00777a"/>
+<rect x="657" y="561.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="680.0" y="582" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="680" y="612" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="middle">B3</text>
+<line x1="680" y1="559" x2="680" y2="512" stroke="#0f6cbd" stroke-width="2"/>
+<path d="M674,512 L686,512 L680,501 z" fill="#0f6cbd"/>
+<text x="750" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A7</text>
+<rect x="727" y="219.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="750.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">16</text>
+<line x1="750" y1="251" x2="750" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M744,288 L756,288 L750,299 z" fill="#00777a"/>
+<text x="820" y="208" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">A8</text>
+<rect x="797" y="219.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="820.0" y="240" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">8</text>
+<line x1="820" y1="251" x2="820" y2="290" stroke="#00777a" stroke-width="2"/>
+<path d="M814,288 L826,288 L820,299 z" fill="#00777a"/>
+<rect x="75" y="561" width="46" height="30" rx="7" fill="none" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="98" y="582" font-size="16" font-weight="700" fill="#9e9e9e" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="98" y="612" font-size="13" font-weight="700" fill="#9e9e9e" text-anchor="middle">already picked</text>
+<rect x="40" y="302" width="880" height="196" rx="12" fill="#ffffff" stroke="#5c2e91" stroke-width="3"/>
+<path d="M120,334 L120,326 L460,326 L460,334" fill="none" stroke="#5c2e91" stroke-width="1.5"/>
+<rect x="228.0" y="316" width="124" height="20" fill="#ffffff"/>
+<text x="290.0" y="331" font-size="14" font-weight="700" fill="#5c2e91" text-anchor="middle">Picks 1 to 5</text>
+<path d="M510,334 L510,326 L850,326 L850,334" fill="none" stroke="#5c2e91" stroke-width="1.5"/>
+<rect x="618.0" y="316" width="124" height="20" fill="#ffffff"/>
+<text x="680.0" y="331" font-size="14" font-weight="700" fill="#5c2e91" text-anchor="middle">Picks 6 to 10</text>
+<text x="150" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">1</text>
+<rect x="127" y="367.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="150.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="150" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.722</text>
+<rect x="118" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="150" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="220" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">2</text>
+<rect x="197" y="367.0" width="46" height="30" rx="7" fill="#0072B2"/><text x="220.0" y="388" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">11</text>
+<text x="220" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.688</text>
+<rect x="188" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="220" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="290" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">3</text>
+<rect x="267" y="367.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="290.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="290" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.718</text>
+<rect x="258" y="432" width="64" height="22" rx="11" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="1.5"/>
+<text x="290" y="448" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="middle">from B</text>
+<text x="360" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">4</text>
+<rect x="337" y="367.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="360.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">14</text>
+<text x="360" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.685</text>
+<rect x="328" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="360" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="430" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">5</text>
+<rect x="407" y="367.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="430.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">17</text>
+<text x="430" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.677</text>
+<rect x="398" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="430" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="540" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">6</text>
+<rect x="517" y="367.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="540.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">6</text>
+<text x="540" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.675</text>
+<rect x="508" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="540" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="610" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">7</text>
+<rect x="587" y="367.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="610.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">12</text>
+<text x="610" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.674</text>
+<rect x="578" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="610" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="680" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">8</text>
+<rect x="657" y="367.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="680.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="680" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.717</text>
+<rect x="648" y="432" width="64" height="22" rx="11" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="1.5"/>
+<text x="680" y="448" font-size="13" font-weight="700" fill="#0f6cbd" text-anchor="middle">from B</text>
+<text x="750" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">9</text>
+<rect x="727" y="367.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="750.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">16</text>
+<text x="750" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.666</text>
+<rect x="718" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="750" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="820" y="356" font-size="13" font-weight="700" fill="#424242" text-anchor="middle">10</text>
+<rect x="797" y="367.0" width="46" height="30" rx="7" fill="#e0e0e0"/><text x="820.0" y="388" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">8</text>
+<text x="820" y="420" font-size="14" font-weight="400" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.666</text>
+<rect x="788" y="432" width="64" height="22" rx="11" fill="#e6f4f4" stroke="#00777a" stroke-width="1.5"/>
+<text x="820" y="448" font-size="13" font-weight="700" fill="#00777a" text-anchor="middle">from A</text>
+<text x="60" y="484" font-size="19" font-weight="700" fill="#5c2e91" text-anchor="start">Balanced pool</text>
+<text x="900" y="484" font-size="17" font-weight="700" fill="#5c2e91" text-anchor="end">In every 5 picks: 4 from List A, 1 from List B</text>
+<rect x="40" y="679.0" width="46" height="30" rx="7" fill="#E69F00"/><text x="63.0" y="700" font-size="16" font-weight="700" fill="#242424" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">10</text>
+<text x="96" y="700" font-size="15" font-weight="400" fill="#424242" text-anchor="start">the topic the passage is closest to</text>
+<text x="370" y="700" font-size="15" font-weight="700" fill="#242424" text-anchor="start" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">0.722</text>
+<text x="422" y="700" font-size="15" font-weight="400" fill="#424242" text-anchor="start">how close the passage is to the question (higher is closer)</text>
+<text x="40" y="746" font-size="19" font-weight="700" fill="#242424" text-anchor="start">How it balances topics and relevance</text>
+<rect x="40" y="760" width="430" height="128" rx="12" fill="#e6f4f4" stroke="#00777a" stroke-width="2"/>
+<text x="60" y="790" font-size="17" font-weight="700" fill="#00777a" text-anchor="start">Breadth: 4 of every 5 picks</text>
+<rect x="444" y="776" width="14" height="14" rx="3" fill="#00777a"/>
+<rect x="424" y="776" width="14" height="14" rx="3" fill="#00777a"/>
+<rect x="404" y="776" width="14" height="14" rx="3" fill="#00777a"/>
+<rect x="384" y="776" width="14" height="14" rx="3" fill="#00777a"/>
+<text x="60" y="818" font-size="15" font-weight="400" fill="#242424" text-anchor="start">Topics take turns, so one topic can&#x27;t fill the list.</text>
+<text x="60" y="842" font-size="15" font-weight="400" fill="#242424" text-anchor="start">Each turn brings in that topic&#x27;s closest passage.</text>
+<text x="60" y="866" font-size="15" font-weight="400" fill="#242424" text-anchor="start">Only topics near the best match get a turn (factor 0.2).</text>
+<rect x="490" y="760" width="430" height="128" rx="12" fill="#ebf3fc" stroke="#0f6cbd" stroke-width="2"/>
+<text x="510" y="790" font-size="17" font-weight="700" fill="#0f6cbd" text-anchor="start">Relevance: 1 of every 5 picks</text>
+<rect x="894" y="776" width="14" height="14" rx="3" fill="#0f6cbd"/>
+<text x="510" y="818" font-size="15" font-weight="400" fill="#242424" text-anchor="start">The closest passage not yet picked, whatever its topic,</text>
+<text x="510" y="842" font-size="15" font-weight="400" fill="#242424" text-anchor="start">even if that topic already had a turn.</text>
+<text x="510" y="866" font-size="15" font-weight="400" fill="#242424" text-anchor="start">So the strongest matches are never crowded out.</text>
+<text x="40" y="916" font-size="15" font-weight="700" fill="#5c2e91" text-anchor="start">Net effect here: the same 12 topics as Step 4c, but topic 10 keeps 11 of the 50 candidates instead of 7.</text>
+<text x="40" y="944" font-size="14" font-weight="400" fill="#424242" text-anchor="start">Measured from one run of this sample. Balanced always uses diversity factor 0.2.</text>
+</g>
+</svg>
