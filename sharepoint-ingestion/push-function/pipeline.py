@@ -17,6 +17,7 @@ SEARCH_API_VERSION = "2026-10-01"
 MAX_CHUNKS = 64
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_CHUNK_TOKENS = 500
+GRAPH_NO_EXPIRATION = "0001-01-01T00:00:00Z"
 
 
 @dataclass(frozen=True)
@@ -120,7 +121,7 @@ def permission_ids(permissions, site_url):
         if (
             permission.get("link")
             or permission.get("invitation")
-            or permission.get("expirationDateTime")
+            or permission.get("expirationDateTime") not in (None, GRAPH_NO_EXPIRATION)
             or permission.get("inheritedFrom")
             or not permission.get("roles")
             or not set(permission["roles"]) <= {"read", "write", "owner"}

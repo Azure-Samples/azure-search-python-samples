@@ -7,6 +7,10 @@ from azure.identity import ClientAssertionCredential, ManagedIdentityCredential
 
 from pipeline import Settings, ingest_file
 
+# HTTPX request logs and HTTP Core debug logs can expose preauthenticated URLs.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+
 app = func.FunctionApp()
 
 

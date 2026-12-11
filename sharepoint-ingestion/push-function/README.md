@@ -96,9 +96,9 @@ an email address as an Entra object ID.
 The Function checks `HasUniqueRoleAssignments` on the selected file. It doesn't
 infer uniqueness from Graph's `inheritedFrom`: [SharePoint drive permissions
 don't reliably expose that property](https://learn.microsoft.com/graph/api/resources/permission).
-It rejects links, invitations, expiration, and unsupported or unresolved
-principals returned by the permissions API, rather than silently granting access
-or publishing an incomplete set as if it were complete.
+It rejects links, invitations, grants with an expiration date, and unsupported
+or unresolved principals, rather than publishing an incomplete set of grants.
+Graph's `0001-01-01T00:00:00Z` sentinel means no expiration.
 
 The three objects created by `sample.py setup` are an index, a search index
 knowledge source, and a knowledge base. The Function isn't creating an
@@ -135,7 +135,7 @@ grant roles or create app registrations.
 | Identity | Permission | Scope/purpose |
 |---|---|---|
 | Local setup user | **Search Service Contributor** | Search service: create and delete the three demo Search objects. |
-| Local query user | **Search Index Data Reader** | Demo index or Search service: authorize retrieve calls; also requires supported access to the test file. |
+| Local query user | **Search Index Data Reader** | [Demo knowledge base](https://learn.microsoft.com/azure/search/search-security-rbac#grant-access-to-a-single-knowledge-base) or Search service: authorize retrieve calls. An index-scoped assignment alone isn't enough. The user still needs a matching file grant. |
 | Function managed identity | **Search Index Data Contributor** | Demo index: upload and delete chunks. It doesn't need Search schema-management permissions. |
 | Function managed identity | **Cognitive Services Content Understanding Reader** | Extraction Foundry resource: submit analysis and read results, without analyzer write access. See [Content Understanding roles](https://learn.microsoft.com/azure/ai-services/content-understanding/concepts/secure-communications#managed-identities). |
 | Function managed identity | **Cognitive Services OpenAI User** | Model Foundry resource: call embeddings. |
@@ -167,7 +167,9 @@ Configure two [application-to-managed-identity trust relationships](https://lear
 
 No client secret, certificate, Search key, model key, or public HTTP ingestion
 endpoint is used. Managed identity authenticates the timer-triggered Function;
-it has no HTTP trigger to protect with a function key.
+it has no HTTP trigger to protect with a function key. The Function suppresses
+HTTPX request and HTTP Core debug logs to keep preauthenticated download URLs
+out of those logs.
 
 ## Run end to end
 
@@ -318,15 +320,7 @@ delta feed, reconciliation engine, or general-purpose SharePoint permissions
 implementation here. If you need those capabilities, use the supported built-in
 ingestion paths where possible or design and validate your own pipeline.
 
-## Local checks and public references
-
-```powershell
-.\.venv\Scripts\python -m unittest discover -s tests -v
-```
-
-Tests use synthetic API responses. They don't prove a deployed identity,
-tenant policy, or cross-user isolation works. Follow the end-to-end steps above
-to validate your own setup.
+## Public references
 
 This sample was written from public API contracts. It contains no internal
 repository code or internal connector implementation.
