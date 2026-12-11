@@ -5,6 +5,7 @@ import logging
 import os
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass
 from urllib.parse import quote, unquote, urlsplit
 from uuid import UUID
@@ -83,6 +84,10 @@ class Settings:
         )
 
 
+class SkippedFile(Exception):
+    """A file that can't be published as-is; retrying won't help until the source changes."""
+
+
 @dataclass(frozen=True)
 class SourceFile:
     item_url: str
@@ -129,38 +134,47 @@ def collection(client, url, credential, scope):
 
 
 def permission_ids(permissions, site_url):
-    """Map direct and inherited effective grants returned for the file itself."""
+    """Map direct and inherited effective grants returned for the file itself.
+
+    Any grant this sample can't map exactly makes the whole file unpublishable
+    (fail closed): dropping one grant would hide the file from someone, and
+    guessing a principal could expose it to the wrong person.
+    """
     users, groups = set(), set()
     for permission in permissions:
-        if (
-            permission.get("link")
-            or permission.get("invitation")
-            or permission.get("expirationDateTime") not in (None, GRAPH_NO_EXPIRATION)
-            or not permission.get("roles")
-            or not set(permission["roles"]) <= {"read", "write", "owner"}
-        ):
-            raise ValueError("Use nonexpiring user/group grants without sharing links or invitations.")
+        if permission.get("link") is not None:
+            raise SkippedFile("sharing link grant")
+        if permission.get("invitation") is not None:
+            raise SkippedFile("invitation grant")
+        if permission.get("expirationDateTime") not in (None, GRAPH_NO_EXPIRATION):
+            raise SkippedFile("expiring grant")
+        if not permission.get("roles") or not set(permission["roles"]) <= {"read", "write", "owner"}:
+            raise SkippedFile("unsupported grant role")
         principal = permission.get("grantedToV2")
         if not isinstance(principal, dict):
-            raise ValueError("An explicit grantedToV2 identity is required for every grant.")
+            raise SkippedFile("grant without grantedToV2 identity")
         if principal.get("application") or principal.get("device"):
-            raise ValueError("Application and device grants aren't supported by this demonstration.")
-        if principal.get("user"):
-            users.add(str(UUID(principal["user"]["id"])))
-        elif principal.get("group"):
-            groups.add(str(UUID(principal["group"]["id"])))
-        elif principal.get("sharePointGroup") or principal.get("siteGroup"):
-            native = principal.get("sharePointGroup") or principal["siteGroup"]
-            principal_id = native.get("principalId") if principal.get("sharePointGroup") else native.get("id")
-            if not isinstance(principal_id, str) or not re.fullmatch(r"[1-9][0-9]*", principal_id):
-                raise ValueError("A native SharePoint group needs its numeric site principal ID, not its global ID.")
-            groups.add(f"spg:{site_url}:{principal_id}")
-        else:
-            raise ValueError("Unresolved principal; don't use site-user IDs, email addresses or display names as Entra IDs.")
+            raise SkippedFile("application or device grant")
+        try:
+            if principal.get("user"):
+                users.add(str(UUID(principal["user"]["id"])))
+            elif principal.get("group"):
+                groups.add(str(UUID(principal["group"]["id"])))
+            elif principal.get("sharePointGroup") or principal.get("siteGroup"):
+                native = principal.get("sharePointGroup") or principal["siteGroup"]
+                principal_id = native.get("principalId") if principal.get("sharePointGroup") else native.get("id")
+                if not isinstance(principal_id, str) or not re.fullmatch(r"[1-9][0-9]*", principal_id):
+                    raise SkippedFile("SharePoint group without numeric site principal ID")
+                groups.add(f"spg:{site_url}:{principal_id}")
+            else:
+                # Never substitute site-user IDs, email addresses or display names for Entra IDs.
+                raise SkippedFile("unresolved principal (for example, a site user without an Entra ID)")
+        except (KeyError, TypeError, ValueError):
+            raise SkippedFile("principal without a valid Entra object ID") from None
     if not users and not groups:
-        raise ValueError("No supported effective grants were returned; nothing will be published.")
+        raise SkippedFile("no supported grants")
     if max(len(users), len(groups)) > 1000:
-        raise ValueError("The sample exceeds the permission-field value limit.")
+        raise SkippedFile("more than 1,000 users or groups")
     return sorted(users), sorted(groups)
 
 
@@ -278,7 +292,7 @@ def read_file_info(client, settings, credential, source):
         params={"$select": "id,name,size,webUrl,eTag,file"},
     ).json()
     if "file" not in item or not 0 < item["size"] <= MAX_FILE_BYTES:
-        raise ValueError("The file must be nonempty and no larger than 200 MiB.")
+        raise SkippedFile("empty or larger than 200 MiB")
     if item["eTag"] != source.etag:
         raise RuntimeError("The file changed after enumeration. Rerun after changes settle.")
     permissions = collection(client, f"{source.item_url}/permissions", credential, GRAPH_SCOPE)
@@ -336,10 +350,10 @@ def extract_markdown(client, settings, credential, file_bytes):
         result = request(client, "GET", operation, credential, scope).json()
         if result["status"].lower() == "succeeded":
             if result["result"].get("warnings"):
-                raise RuntimeError("Content Understanding reported warnings; review the source before publishing.")
+                raise SkippedFile("Content Understanding reported warnings; review the source file")
             markdown = "\n\n".join(c["markdown"] for c in result["result"]["contents"])
             if not markdown.strip():
-                raise ValueError("Content Understanding returned no Markdown.")
+                raise SkippedFile("no extractable text")
             return markdown
         if result["status"].lower() in {"failed", "canceled"}:
             raise RuntimeError("Content Understanding analysis didn't succeed.")
@@ -377,7 +391,7 @@ def semantic_chunks(markdown):
     if current:
         chunks.append(current)
     if not chunks:
-        raise ValueError("The document has no text to embed.")
+        raise SkippedFile("no extractable text")
     return chunks
 
 
@@ -457,14 +471,19 @@ def ingest_site(settings: Settings, identity: TokenCredential, sharepoint_identi
             for document in search.search(search_text="*", select=["id"], enable_elevated_read=True)
         ]
         write_batches(search.delete_documents, old_keys)
-        files = chunks = skipped = failed = 0
+        files = chunks = failed = 0
+        skipped = Counter()
         for source in site_files(client, settings, sharepoint_identity):
             if os.path.splitext(source.path)[1].lower() not in DOCUMENT_EXTENSIONS:
-                skipped += 1
-                logging.warning("Skipping unsupported document type; document key %s.", source.document_key)
+                skipped["unsupported file type"] += 1
+                logging.info("Skipped %s (document %s): unsupported file type.", source.path, source.document_key)
                 continue
             try:
                 count = ingest_file(settings, search, client, identity, sharepoint_identity, source)
+            except SkippedFile as exc:
+                # Permanent for this file version: skip it so the rest of the site still syncs.
+                skipped[str(exc)] += 1
+                logging.warning("Skipped %s (document %s): %s.", source.path, source.document_key, exc)
             except (ValueError, RuntimeError, TimeoutError, httpx.HTTPError, AzureError) as exc:
                 failed += 1
                 # HTTP exceptions can include a preauthenticated URL; don't log their text.
@@ -474,7 +493,13 @@ def ingest_site(settings: Settings, identity: TokenCredential, sharepoint_identi
                 files += 1
                 chunks += count
                 logging.info("Document %s uploaded %d chunks.", source.document_key, count)
-        logging.info("Site refresh: %d files, %d chunks, %d unsupported files, %d failed files.", files, chunks, skipped, failed)
+        logging.info(
+            "Site refresh: %d files, %d chunks, %d skipped files, %d failed files.",
+            files, chunks, sum(skipped.values()), failed,
+        )
+        for reason, count in sorted(skipped.items()):
+            logging.info("Skipped %d files: %s.", count, reason)
         if failed:
+            # Failures may be transient, so keep the checkpoint unsaved and retry next time.
             raise RuntimeError(f"Site refresh incomplete: {failed} files failed; review document keys in the logs.")
         return files, chunks

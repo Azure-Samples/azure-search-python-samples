@@ -83,7 +83,8 @@ The Function saves its checkpoint in a private `<prefix>-state` Blob container
 in the identity-based host-storage account. It creates that container if
 needed. It uses the attached managed identity, not a storage connection string.
 The checkpoint contains opaque delta URLs; keep it private and don't log or
-share it. New cursors are saved only after processing succeeds. Failed refreshes
+share it. New cursors are saved only after processing succeeds; skipped files
+don't count as failures. Failed refreshes
 leave the saved checkpoint unchanged so the next check retries.
 
 Delta isn't a complete authorization-change or revocation mechanism. The
@@ -155,9 +156,32 @@ The reader app must be able to read the complete permissions collection, not
 just grants applying to itself. For each file, the sample rejects links,
 invitations, grants with an expiration date, and unsupported or unresolved
 principals rather than publishing an incomplete set of grants. Graph's
-`0001-01-01T00:00:00Z` sentinel means no expiration. A rejected file is reported
-as a failure, and processing continues with the remaining files; any file
-failures cause the overall invocation to fail.
+`0001-01-01T00:00:00Z` sentinel means no expiration.
+
+### Skipped versus failed files
+
+A file the sample can't publish as-is is **skipped**: it isn't indexed, and the
+log names its path, its document key, and the reason, for example:
+
+```text
+Skipped /sites/contoso/Shared Documents/plan.docx (document 3f2a...): sharing link grant.
+```
+
+Skip reasons are an unsupported file type, a sharing link, an invitation, an
+expiring grant, an unsupported role, an application or device grant, an
+unresolved principal, a native SharePoint group without a numeric site
+principal ID, no supported grants, more than 1,000 users or groups, an empty
+or oversized file, no extractable text, or Content Understanding warnings.
+Retrying won't help until someone changes the file or its permissions, so
+skipped files don't block the refresh. The `Site refresh` summary counts skipped
+files by reason. To include a skipped file, change its SharePoint permissions
+(for example, remove the sharing link) or the file; the next refresh picks it up.
+
+Other errors, such as throttling, transport, Content Understanding, embedding,
+or Search write errors, or a file or its grants changing during processing,
+are **failures**. They might be transient, so the Function finishes the
+remaining files, then fails the invocation without saving the checkpoint, and
+the next check retries the full refresh.
 
 The three objects created by `sample.py setup` are an index, a search index
 knowledge source, and a knowledge base. The Function isn't creating an
@@ -313,8 +337,8 @@ to check for a successful invocation and
 `Site check completed; checkpoint saved.` The first check should also log
 `Site refresh: N files, M chunks, ...`. Compare the
 processed count and per-file logs with the supported documents in your site's
-libraries, including nested folders. Check the `Site refresh` summary for
-unsupported or failed files. A second check without source changes should log
+libraries, including nested folders. Check the `Site refresh` summary and the
+`Skipped N files: <reason>` lines for skipped or failed files. A second check without source changes should log
 `No content changes detected; the periodic permissions refresh isn't due.`
 Restore the 15-minute schedule after the test and
 ensure a normal refresh finishes before the next scheduled run. If enumeration
@@ -397,8 +421,9 @@ files in different libraries or folders don't overwrite each other. Each
 chunk carries that file's own effective grants. A failed upload triggers an
 attempt to delete all chunks from that file, including uncertain or partial
 writes. Per-document write failures are errors; they aren't treated as success.
-Other supported files are still attempted, and any file failure causes the
-overall invocation to fail after logging a summary.
+Other supported files are still attempted. Skipped files don't fail the
+invocation; any [failed file](#skipped-versus-failed-files) causes the overall
+invocation to fail after logging a summary.
 
 This is deliberately simple and **temporarily removes all searchable content**
 at the start of each refresh. Enumeration failure or an interrupted refresh leaves an
