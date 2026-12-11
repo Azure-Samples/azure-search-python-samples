@@ -156,7 +156,7 @@ def read_file_info(client, settings, credential):
     graph_scope = "https://graph.microsoft.com/.default"
     graph = "https://graph.microsoft.com/v1.0"
     site_id = request(
-        client, "GET", f"{graph}/sites/{site.netloc}:{quote(site.path, safe='/')}",
+        client, "GET", f"{graph}/sites/{site.netloc}" + (f":{quote(site.path, safe='/')}" if site.path else ""),
         credential, graph_scope, params={"$select": "id"},
     ).json()["id"]
     drive = request(
