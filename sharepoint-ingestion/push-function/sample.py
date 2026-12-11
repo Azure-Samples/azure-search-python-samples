@@ -73,7 +73,7 @@ def definitions(settings, query_app_id, query_federated_id, chat_deployment):
     )
     source = models.SearchIndexKnowledgeSource(
         name=f"{prefix}-ks",
-        description="Single-file customer-managed push demonstration; prefer the built-in SharePoint connector.",
+        description="Site-wide customer-managed document push example; prefer the built-in SharePoint connector.",
         search_index_parameters=models.SearchIndexKnowledgeSourceParameters(
             search_index_name=settings.index_name,
             semantic_configuration_name="text-semantic",

@@ -1,6 +1,7 @@
-"""A deliberately limited, single-file push example, not a SharePoint connector."""
+"""A small site-wide document push example, not a production SharePoint connector."""
 
 import hashlib
+import logging
 import os
 import re
 import time
@@ -11,13 +12,24 @@ from uuid import UUID
 import httpx
 import tiktoken
 from azure.core.credentials import TokenCredential
+from azure.core.exceptions import AzureError
 from azure.search.documents import SearchClient
 
 SEARCH_API_VERSION = "2026-10-01"
-MAX_CHUNKS = 64
-MAX_FILE_BYTES = 5 * 1024 * 1024
+MAX_FILE_BYTES = 200 * 1024 * 1024
 MAX_CHUNK_TOKENS = 500
+BATCH_SIZE = 64
+PERMISSIONS_REFRESH_SECONDS = 12 * 60 * 60
 GRAPH_NO_EXPIRATION = "0001-01-01T00:00:00Z"
+GRAPH_URL = "https://graph.microsoft.com/v1.0"
+GRAPH_SCOPE = "https://graph.microsoft.com/.default"
+# Document/text/image formats; audio and video require different analyzers.
+DOCUMENT_EXTENSIONS = {
+    ".pdf", ".tiff", ".jpg", ".jpeg", ".jpe", ".png", ".bmp", ".heif", ".heic",
+    ".docx", ".xlsx", ".pptx", ".docm", ".xlsm", ".pptm", ".doc", ".xls", ".ppt",
+    ".odt", ".ods", ".odp", ".epub", ".txt", ".html", ".md", ".rtf", ".xml",
+    ".json", ".csv", ".tsv", ".kml", ".eml", ".msg",
+}
 
 
 @dataclass(frozen=True)
@@ -25,7 +37,6 @@ class Settings:
     tenant_id: str
     application_id: str
     site_url: str
-    file_path: str
     search_endpoint: str
     index_name: str
     extraction_endpoint: str
@@ -60,20 +71,10 @@ class Settings:
             or parsed.fragment
         ):
             raise ValueError("SHAREPOINT_SITE_URL must identify an HTTPS SharePoint site.")
-        path = required("SHAREPOINT_FILE_PATH")
-        if (
-            not path.startswith(parsed.path + "/")
-            or any(part in (".", "..") for part in path.split("/"))
-            or not path.lower().endswith((".pdf", ".docx"))
-            or "?" in path
-            or "#" in path
-        ):
-            raise ValueError("Select one PDF or DOCX using its decoded server-relative path in the configured site.")
         return cls(
             tenant_id=str(UUID(required("AZURE_TENANT_ID"))),
             application_id=str(UUID(required("SHAREPOINT_APPLICATION_ID"))),
             site_url=site,
-            file_path=path,
             search_endpoint=endpoint("AZURE_SEARCH_ENDPOINT", "search.windows.net"),
             index_name=f"{prefix}-index",
             extraction_endpoint=endpoint("AZURE_FOUNDRY_EXTRACTION_ENDPOINT", "services.ai.azure.com"),
@@ -81,19 +82,32 @@ class Settings:
             embedding_deployment=required("AZURE_FOUNDRY_EMBEDDING_DEPLOYMENT"),
         )
 
+
+@dataclass(frozen=True)
+class SourceFile:
+    item_url: str
+    path: str
+    etag: str
+
     @property
     def document_key(self):
-        return hashlib.sha256(f"{self.site_url}\n{self.file_path}".encode()).hexdigest()
+        return hashlib.sha256(self.item_url.encode()).hexdigest()
 
 
 def request(client, method, url, credential, scope, **kwargs):
     allow_redirect = kwargs.pop("allow_redirect", False)
+    allow_gone = kwargs.pop("allow_gone", False)
     headers = {
         "Authorization": f"Bearer {credential.get_token(scope).token}",
         **kwargs.pop("headers", {}),
     }
-    response = client.request(method, url, headers=headers, **kwargs)
-    if not response.is_success and not (allow_redirect and response.status_code == 302):
+    try:
+        response = client.request(method, url, headers=headers, **kwargs)
+    except httpx.HTTPError as exc:
+        raise RuntimeError(f"Source or enrichment transport failed ({type(exc).__name__}); no URL logged.") from None
+    if not response.is_success and not (
+        (allow_redirect and response.status_code == 302) or (allow_gone and response.status_code == 410)
+    ):
         raise RuntimeError(f"Source or enrichment request failed with HTTP {response.status_code}. No response body logged.")
     return response
 
@@ -115,18 +129,17 @@ def collection(client, url, credential, scope):
 
 
 def permission_ids(permissions, site_url):
-    """Map only explicit Graph principals; never infer a grant from content."""
+    """Map direct and inherited effective grants returned for the file itself."""
     users, groups = set(), set()
     for permission in permissions:
         if (
             permission.get("link")
             or permission.get("invitation")
             or permission.get("expirationDateTime") not in (None, GRAPH_NO_EXPIRATION)
-            or permission.get("inheritedFrom")
             or not permission.get("roles")
             or not set(permission["roles"]) <= {"read", "write", "owner"}
         ):
-            raise ValueError("Use direct, nonexpiring file grants without sharing links, invitations or inheritance.")
+            raise ValueError("Use nonexpiring user/group grants without sharing links or invitations.")
         principal = permission.get("grantedToV2")
         if not isinstance(principal, dict):
             raise ValueError("An explicit grantedToV2 identity is required for every grant.")
@@ -145,51 +158,132 @@ def permission_ids(permissions, site_url):
         else:
             raise ValueError("Unresolved principal; don't use site-user IDs, email addresses or display names as Entra IDs.")
     if not users and not groups:
-        raise ValueError("No supported explicit grants were returned; nothing will be published.")
+        raise ValueError("No supported effective grants were returned; nothing will be published.")
     if max(len(users), len(groups)) > 1000:
         raise ValueError("The sample exceeds the permission-field value limit.")
     return sorted(users), sorted(groups)
 
 
-def read_file_info(client, settings, credential):
+def site_drives(client, settings, credential):
     site = urlsplit(settings.site_url)
-    graph_scope = "https://graph.microsoft.com/.default"
-    graph = "https://graph.microsoft.com/v1.0"
+    site_address = f"{site.netloc}:{quote(site.path, safe='/')}" if site.path else site.netloc
     site_id = request(
-        client, "GET", f"{graph}/sites/{site.netloc}" + (f":{quote(site.path, safe='/')}" if site.path else ""),
-        credential, graph_scope, params={"$select": "id"},
+        client, "GET", f"{GRAPH_URL}/sites/{site_address}",
+        credential, GRAPH_SCOPE, params={"$select": "id"},
     ).json()["id"]
-    drive = request(
-        client, "GET", f"{graph}/sites/{quote(site_id, safe=',')}/drive",
-        credential, graph_scope, params={"$select": "id,webUrl"},
-    ).json()
-    library_path = unquote(urlsplit(drive["webUrl"]).path).rstrip("/") + "/"
-    if not settings.file_path.startswith(library_path):
-        raise ValueError("The selected file must be in the site's default document library.")
-    relative = settings.file_path[len(library_path):]
+    drives = collection(
+        client, f"{GRAPH_URL}/sites/{quote(site_id, safe=',')}/drives?$select=id,webUrl,driveType,system",
+        credential, GRAPH_SCOPE,
+    )
+    for drive in drives:
+        library = urlsplit(drive["webUrl"])
+        if (
+            drive["driveType"] != "documentLibrary"
+            or library.scheme != "https"
+            or library.netloc != site.netloc
+            or not unquote(library.path).startswith(unquote(site.path) + "/")
+        ):
+            raise ValueError("A library is outside the configured SharePoint site.")
+    return drives
+
+
+def drive_delta(client, drive_id, credential, previous_link=None):
+    """Consume every delta page; keep only the final cursor and change signal."""
+    initial_url = f"{GRAPH_URL}/drives/{quote(drive_id, safe='')}/root/delta"
+    url = previous_link or initial_url
+    changed = previous_link is None
+    while True:
+        if (urlsplit(url).scheme, urlsplit(url).netloc) != ("https", "graph.microsoft.com"):
+            raise ValueError("A delta cursor or continuation has an unexpected origin.")
+        response = request(client, "GET", url, credential, GRAPH_SCOPE, allow_gone=True)
+        if response.status_code == 410:
+            if previous_link is None:
+                raise RuntimeError("Graph couldn't establish a fresh delta cursor.")
+            logging.warning("A delta cursor expired; re-enumerating the library and forcing a site refresh.")
+            return drive_delta(client, drive_id, credential)
+        body = response.json()
+        if not isinstance(body.get("value"), list):
+            raise ValueError("Expected a complete Graph delta page.")
+        changed = changed or bool(body["value"])
+        next_link, delta_link = body.get("@odata.nextLink"), body.get("@odata.deltaLink")
+        if next_link and not delta_link:
+            url = next_link
+        elif delta_link and not next_link:
+            if (urlsplit(delta_link).scheme, urlsplit(delta_link).netloc) != ("https", "graph.microsoft.com"):
+                raise ValueError("The final delta cursor has an unexpected origin.")
+            return delta_link, changed
+        else:
+            raise ValueError("A delta page must have either a continuation or a final cursor.")
+
+
+def sync_site(settings, identity, sharepoint_identity, checkpoint):
+    scope = {
+        "tenant": settings.tenant_id, "site": settings.site_url,
+        "search": settings.search_endpoint, "index": settings.index_name,
+    }
+    if checkpoint and (
+        checkpoint.get("scope") != scope
+        or not isinstance(checkpoint.get("delta_links"), dict)
+        or any(not isinstance(link, str) or not link for link in checkpoint.get("delta_links", {}).values())
+        or not isinstance(checkpoint.get("last_full_refresh"), (int, float))
+    ):
+        raise ValueError("The checkpoint is invalid or belongs to a different site/index. Review it before resetting.")
+    previous_links = checkpoint["delta_links"] if checkpoint else {}
+    links = {}
+    changed = False
+    with httpx.Client(timeout=60, follow_redirects=False) as client:
+        for drive in site_drives(client, settings, sharepoint_identity):
+            link, drive_changed = drive_delta(client, drive["id"], sharepoint_identity, previous_links.get(drive["id"]))
+            links[drive["id"]] = link
+            changed = changed or drive_changed
+    changed = changed or links.keys() != previous_links.keys()
+    last_refresh = checkpoint["last_full_refresh"] if checkpoint else 0
+    if changed or not checkpoint or time.time() - last_refresh >= PERMISSIONS_REFRESH_SECONDS:
+        ingest_site(settings, identity, sharepoint_identity)
+        last_refresh = time.time()
+    else:
+        logging.info("No content changes detected; the periodic permissions refresh isn't due.")
+    # Cursors precede ingestion so changes during a refresh are checked next time.
+    return {"scope": scope, "delta_links": links, "last_full_refresh": last_refresh}
+
+
+def site_files(client, settings, credential):
+    """Enumerate every library and nested folder, following all Graph pages."""
+    for drive in site_drives(client, settings, credential):
+        library = urlsplit(drive["webUrl"])
+        drive_url = f"{GRAPH_URL}/drives/{quote(drive['id'], safe='')}"
+        folders = [(f"{drive_url}/root/children", unquote(library.path).rstrip("/"))]
+        while folders:
+            children_url, parent_path = folders.pop()
+            items = collection(
+                client, f"{children_url}?$select=id,name,eTag,file,folder,remoteItem,package",
+                credential, GRAPH_SCOPE,
+            )
+            for item in items:
+                item_url = f"{drive_url}/items/{quote(item['id'], safe='')}"
+                path = f"{parent_path}/{item['name']}"
+                if item.get("remoteItem") is not None or item.get("package") is not None:
+                    logging.warning("Skipping a remote item or package; these aren't followed by this sample.")
+                elif item.get("folder") is not None:
+                    folders.append((f"{item_url}/children", path))
+                elif item.get("file") is not None:
+                    yield SourceFile(item_url, path, item["eTag"])
+                else:
+                    logging.warning("Skipping a non-file item in a document library.")
+
+
+def read_file_info(client, settings, credential, source):
     item = request(
-        client, "GET", f"{graph}/drives/{quote(drive['id'], safe='')}/root:/{quote(relative, safe='/')}",
-        credential, graph_scope,
-        params={"$select": "id,name,size,webUrl,eTag,parentReference,file"},
+        client, "GET", source.item_url, credential, GRAPH_SCOPE,
+        params={"$select": "id,name,size,webUrl,eTag,file"},
     ).json()
     if "file" not in item or not 0 < item["size"] <= MAX_FILE_BYTES:
-        raise ValueError("Select a nonempty file no larger than 5 MiB.")
-    item_url = f"{graph}/drives/{quote(item['parentReference']['driveId'], safe='')}/items/{quote(item['id'], safe='')}"
-
-    # Graph doesn't reliably return inheritedFrom for SharePoint. Check the file itself.
-    path_literal = "'" + settings.file_path.replace("'", "''") + "'"
-    unique = request(
-        client, "GET",
-        f"{settings.site_url}/_api/web/GetFileByServerRelativePath(decodedurl=@p)/ListItemAllFields",
-        credential, f"https://{site.netloc}/.default",
-        params={"@p": path_literal, "$select": "HasUniqueRoleAssignments"},
-        headers={"Accept": "application/json;odata=nometadata"},
-    ).json()
-    if unique.get("HasUniqueRoleAssignments") is not True:
-        raise ValueError("This sample requires unique file-level permissions; it doesn't traverse parent permissions.")
-    permissions = collection(client, f"{item_url}/permissions", credential, graph_scope)
+        raise ValueError("The file must be nonempty and no larger than 200 MiB.")
+    if item["eTag"] != source.etag:
+        raise RuntimeError("The file changed after enumeration. Rerun after changes settle.")
+    permissions = collection(client, f"{source.item_url}/permissions", credential, GRAPH_SCOPE)
     grants = permission_ids(permissions, settings.site_url)
-    return item, item_url, grants
+    return item, grants
 
 
 def download_file(client, item_url, credential):
@@ -219,11 +313,11 @@ def download_file(client, item_url, credential):
             for part in download.iter_bytes():
                 total += len(part)
                 if total > MAX_FILE_BYTES:
-                    raise ValueError("Downloaded file exceeds 5 MiB.")
+                    raise ValueError("Downloaded file exceeds 200 MiB.")
                 parts.append(part)
             content = b"".join(parts)
     if not content or len(content) > MAX_FILE_BYTES:
-        raise ValueError("Downloaded file must be nonempty and no larger than 5 MiB.")
+        raise ValueError("Downloaded file must be nonempty and no larger than 200 MiB.")
     return content
 
 
@@ -237,7 +331,7 @@ def extract_markdown(client, settings, credential, file_bytes):
     operation = response.headers["Operation-Location"]
     if urlsplit(operation).netloc != urlsplit(settings.extraction_endpoint).netloc or urlsplit(operation).scheme != "https":
         raise ValueError("Content Understanding returned an unexpected polling origin.")
-    deadline = time.monotonic() + 480
+    deadline = time.monotonic() + 1800
     while time.monotonic() < deadline:
         result = request(client, "GET", operation, credential, scope).json()
         if result["status"].lower() == "succeeded":
@@ -250,18 +344,27 @@ def extract_markdown(client, settings, credential, file_bytes):
         if result["status"].lower() in {"failed", "canceled"}:
             raise RuntimeError("Content Understanding analysis didn't succeed.")
         time.sleep(3)
-    raise TimeoutError("Content Understanding didn't complete in eight minutes.")
+    raise TimeoutError("Content Understanding didn't complete in 30 minutes.")
 
 
 def semantic_chunks(markdown):
-    """Group complete Markdown paragraphs by heading and token budget."""
+    """Group paragraphs by heading; split oversized blocks without losing text."""
     encoding = tiktoken.get_encoding("cl100k_base")
     chunks, current = [], ""
     for block in re.split(r"\n\s*\n", markdown.strip()):
         if not block.strip():
             continue
         if len(encoding.encode(block, disallowed_special=())) > MAX_CHUNK_TOKENS:
-            raise ValueError("A paragraph exceeds 500 tokens; use a smaller test document instead of truncating it.")
+            if current:
+                chunks.append(current)
+                current = ""
+            while block:
+                end = min(len(block), MAX_CHUNK_TOKENS)
+                while len(encoding.encode(block[:end], disallowed_special=())) > MAX_CHUNK_TOKENS:
+                    end //= 2
+                chunks.append(block[:end])
+                block = block[end:]
+            continue
         combined = f"{current}\n\n{block}" if current else block
         if current and (
             re.match(r"^#{1,6}\s", block)
@@ -273,12 +376,19 @@ def semantic_chunks(markdown):
             current = combined
     if current:
         chunks.append(current)
-    if not chunks or len(chunks) > MAX_CHUNKS:
-        raise ValueError("The demonstration requires between 1 and 64 chunks.")
+    if not chunks:
+        raise ValueError("The document has no text to embed.")
     return chunks
 
 
 def embed(client, settings, credential, chunks):
+    vectors = []
+    for start in range(0, len(chunks), BATCH_SIZE):
+        vectors.extend(embed_batch(client, settings, credential, chunks[start:start + BATCH_SIZE]))
+    return vectors
+
+
+def embed_batch(client, settings, credential, chunks):
     result = request(
         client, "POST",
         f"{settings.model_endpoint}/openai/deployments/{quote(settings.embedding_deployment, safe='')}/embeddings?api-version=2024-10-21",
@@ -296,40 +406,75 @@ def check_writes(results, expected):
         raise RuntimeError("A Search write failed. The batch wasn't treated as successful.")
 
 
-def ingest_file(settings: Settings, identity: TokenCredential, sharepoint_identity: TokenCredential):
+def write_batches(operation, documents):
+    for start in range(0, len(documents), BATCH_SIZE):
+        batch = documents[start:start + BATCH_SIZE]
+        check_writes(operation(documents=batch), len(batch))
+
+
+def ingest_file(settings, search, client, identity, sharepoint_identity, source):
+    keys = []
+    published = False
+    try:
+        item, (users, groups) = read_file_info(client, settings, sharepoint_identity, source)
+        content = download_file(client, source.item_url, sharepoint_identity)
+        markdown = extract_markdown(client, settings, identity, content)
+        chunks = semantic_chunks(markdown)
+        vectors = embed(client, settings, identity, chunks)
+        _, latest_grants = read_file_info(client, settings, sharepoint_identity, source)
+        if latest_grants != (users, groups):
+            raise RuntimeError("The file's grants changed during processing. Rerun after changes settle.")
+        documents = [
+            {
+                "id": f"{source.document_key}-{i}",
+                "title": item["name"],
+                "content": chunk,
+                "content_vector": vectors[i],
+                "document_url": item["webUrl"],
+                "metadata_spo_item_path": source.path,
+                "sharepoint_site_url": settings.site_url,
+                "user_ids": users,
+                "group_ids": groups,
+            }
+            for i, chunk in enumerate(chunks)
+        ]
+        keys = [{"id": document["id"]} for document in documents]
+        write_batches(search.upload_documents, documents)
+        published = True
+        return len(documents)
+    finally:
+        if not published:
+            write_batches(search.delete_documents, keys)
+
+
+def ingest_site(settings: Settings, identity: TokenCredential, sharepoint_identity: TokenCredential):
     with SearchClient(
         settings.search_endpoint, settings.index_name, identity, api_version=SEARCH_API_VERSION,
     ) as search, httpx.Client(timeout=60, follow_redirects=False) as client:
-        # A fixed single-file key range lets a failed refresh remove all earlier chunks.
-        keys = [{"id": f"{settings.document_key}-{i}"} for i in range(MAX_CHUNKS)]
-        check_writes(search.delete_documents(documents=keys), len(keys))
-        published = False
-        try:
-            item, item_url, (users, groups) = read_file_info(client, settings, sharepoint_identity)
-            content = download_file(client, item_url, sharepoint_identity)
-            markdown = extract_markdown(client, settings, identity, content)
-            chunks = semantic_chunks(markdown)
-            vectors = embed(client, settings, identity, chunks)
-            latest, _, latest_grants = read_file_info(client, settings, sharepoint_identity)
-            if latest["eTag"] != item["eTag"] or latest_grants != (users, groups):
-                raise RuntimeError("The file or its grants changed during processing. Rerun after changes settle.")
-            documents = [
-                {
-                    "id": f"{settings.document_key}-{i}",
-                    "title": item["name"],
-                    "content": chunk,
-                    "content_vector": vectors[i],
-                    "document_url": item["webUrl"],
-                    "metadata_spo_item_path": settings.file_path,
-                    "sharepoint_site_url": settings.site_url,
-                    "user_ids": users,
-                    "group_ids": groups,
-                }
-                for i, chunk in enumerate(chunks)
-            ]
-            check_writes(search.upload_documents(documents=documents), len(documents))
-            published = True
-            return len(documents)
-        finally:
-            if not published:
-                check_writes(search.delete_documents(documents=keys), len(keys))
+        # Full refresh is intentionally simple: this index must belong only to this site.
+        old_keys = [
+            {"id": document["id"]}
+            for document in search.search(search_text="*", select=["id"], enable_elevated_read=True)
+        ]
+        write_batches(search.delete_documents, old_keys)
+        files = chunks = skipped = failed = 0
+        for source in site_files(client, settings, sharepoint_identity):
+            if os.path.splitext(source.path)[1].lower() not in DOCUMENT_EXTENSIONS:
+                skipped += 1
+                logging.warning("Skipping unsupported document type; document key %s.", source.document_key)
+                continue
+            try:
+                count = ingest_file(settings, search, client, identity, sharepoint_identity, source)
+            except (ValueError, RuntimeError, TimeoutError, httpx.HTTPError, AzureError) as exc:
+                failed += 1
+                # HTTP exceptions can include a preauthenticated URL; don't log their text.
+                reason = type(exc).__name__ if isinstance(exc, (httpx.HTTPError, AzureError)) else str(exc)
+                logging.error("Document %s failed: %s", source.document_key, reason)
+            else:
+                files += 1
+                chunks += count
+                logging.info("Document %s uploaded %d chunks.", source.document_key, count)
+        logging.info("Site refresh: %d files, %d chunks, %d unsupported files, %d failed files.", files, chunks, skipped, failed)
+        if failed:
+            raise RuntimeError(f"Site refresh incomplete: {failed} files failed; review document keys in the logs.")
+        return files, chunks
