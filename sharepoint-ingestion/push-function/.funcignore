@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.ipynb
+README.md
+sample.env
+sample.py
+local.settings.json
