@@ -1,0 +1,6 @@
+azure-search-documents==12.1.0
+azure-identity>=1.25.0,<2
+python-dotenv>=1.0.0,<2
+mcp>=1.26.0,<2
+httpx>=0.28.1,<1
+ipykernel>=6.29.0,<8
