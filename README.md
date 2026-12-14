@@ -26,6 +26,7 @@ If your configuration uses a search service managed identity for indexer connect
 | [earnings-topic-intelligence](earnings-topic-intelligence/README.md) | Builds a topic graph over Microsoft earnings-call transcripts, navigates it with graph queries, and compares vector search and knowledge base answers with topic graph sampling set to none, diverse, and balanced. |
 | [embedding-model-migration](embedding-model-migration/README.md) | Back up and restore an index, regenerate vectors with a new embedding model through a keyless Function path, and publish to a new target index. |
 | [image-serving-example](image-serving-example/image_serving.ipynb) | Runs managed ingestion, compares retrieval with image serving disabled and enabled, and independently queries and downloads an indexed image asset from Azure Blob Storage. |
+| [sharepoint-ingestion](sharepoint-ingestion/README.md) | Ingest SharePoint content with secretless authentication, preserve user and group permissions, and query an indexed SharePoint knowledge source through knowledge-base retrieve and MCP calls. |
 
 ## Archived samples
 
